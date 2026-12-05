@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100f0e">
+<title>DIE LETZTE LATERNE // Anomaliezentrum</title>
+<link rel="stylesheet" href="/css/style.css?v=0.6.0">
+<script src="/scripts/anomaliezentrum.js?v=1" defer></script>
+</head>
+<body class="anomaly-bar-page">
+<a class="skip-link" href="#barApp">Zur Theke springen</a>
+
+<header class="bar-topline">
+    <a href="/memory_node/attian/">ATTian ARCHIV</a>
+    <p><span></span>DIE LETZTE LATERNE // GEÖFFNET</p>
+    <button id="openNotebook" type="button">NOTIZBUCH <b id="notebookCount">0</b></button>
+</header>
+
+<main id="barApp" class="bar-app">
+    <section id="barHub" class="bar-hub" aria-labelledby="barTitle">
+        <header class="bar-title-card">
+            <p>ANOMALIEZENTRUM // NACHTSCHICHT</p>
+            <h1 id="barTitle">Die Letzte Laterne</h1>
+            <span>Regen draußen. Licht drinnen. Seltsame Fälle wie immer.</span>
+        </header>
+
+        <div class="bar-layout">
+            <section class="bar-room" aria-label="Interaktive Bar">
+                <div class="bar-wall-sign"><span>LETZTE</span><strong>LATERNE</strong><small>GETRÄNKE · DISKRETION · ERMITTLUNGEN</small></div>
+                <div class="bar-window" aria-hidden="true"><i></i><i></i><i></i><i></i><span>NEBELGASSE 13</span></div>
+                <div class="bar-shelf shelf-one" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="bar-shelf shelf-two" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="bar-lamp" aria-hidden="true"><i></i></div>
+                <div class="bar-stool stool-one" aria-hidden="true"></div>
+                <div class="bar-stool stool-two" aria-hidden="true"></div>
+                <div id="guestSilhouette" class="guest-silhouette" aria-hidden="true"><i></i><span></span></div>
+
+                <button class="bar-hotspot hotspot-radio" data-bar-action="radio" type="button"><span>ALTES RADIO</span><small>Signal prüfen</small></button>
+                <button class="bar-hotspot hotspot-alchemy" data-bar-action="alchemy" type="button"><span>ALCHEMIE-REGAL</span><small>Etwas Unkluges mischen</small></button>
+                <button class="bar-hotspot hotspot-lost" data-bar-action="lost" type="button"><span>FUNDBÜRO</span><small>Zurückgelassene Dinge</small></button>
+                <button class="bar-hotspot hotspot-door" data-bar-action="door" type="button"><span>NEBELGASSE</span><small>Die Nacht wartet</small></button>
+                <button class="bar-counter" data-bar-action="counter" type="button"><span>THEKE // GÄSTE BEDIENEN</span><small id="counterHint">Jemand wartet im Regen.</small></button>
+            </section>
+
+            <aside class="night-ledger" aria-label="Nachtprotokoll">
+                <div><p>NACHTPROTOKOLL</p><span id="shiftTime">21:13</span></div>
+                <dl>
+                    <dt>Deine Rolle</dt><dd>Barkeeper · Privatdetektiv</dd>
+                    <dt>Wetter</dt><dd>Regen, der zu lange zuhört</dd>
+                    <dt>Offene Akte</dt><dd id="ledgerCase">Keine. Noch nicht.</dd>
+                    <dt>Beweise</dt><dd><b id="ledgerEvidence">0</b> gesichert</dd>
+                    <dt>Gaststatus</dt><dd id="ledgerGuest">Vor der Tür</dd>
+                </dl>
+                <p id="ledgerNote">Die Stadt ist grau. Die Bar muss es nicht sein.</p>
+            </aside>
+        </div>
+
+        <section id="barConsole" class="bar-console" aria-live="polite">
+            <div class="bar-speaker"><span id="speakerRole">DIE BAR</span><strong id="speakerName">Nachtschicht</strong></div>
+            <div class="bar-console-copy">
+                <div id="barMessage"></div>
+                <div id="barActions" class="bar-actions"></div>
+            </div>
+        </section>
+    </section>
+
+    <section id="caseFile" class="case-file" hidden aria-labelledby="caseTitle">
+        <header class="case-topbar">
+            <button id="returnToBar" type="button">ZURÜCK ZUR BAR</button>
+            <div><p id="caseCode">AKTE 01 // TEMPORALE ANOMALIE</p><h1 id="caseTitle">Das Wesen in der verlorenen Stunde</h1></div>
+            <div class="case-progress"><span>BEWEISE</span><strong><b id="caseEvidenceCount">0</b> / 3</strong></div>
+        </header>
+
+        <div class="case-layout">
+            <nav class="case-map" aria-label="Ermittlungsorte">
+                <p>STADTPLAN // REISEZIELE</p>
+                <button class="active" type="button" data-location="bar"><span>DIE LETZTE LATERNE</span><small>Ausgangspunkt</small></button>
+                <button type="button" data-location="apartment"><span>MIETSHAUS 4B</span><small>Nebelgasse</small></button>
+                <button type="button" data-location="tram"><span>HALTESTELLE WEST</span><small>Linie 8</small></button>
+                <button type="button" data-location="office"><span>AMT FÜR VERLORENE ZEIT</span><small>Untergeschoss</small></button>
+            </nav>
+
+            <section class="investigation-stage">
+                <header class="location-head"><p id="locationWeather">INNEN // WARM // 21:26</p><h2 id="locationTitle">Die Letzte Laterne</h2></header>
+                <div id="locationScene" class="location-scene scene-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div id="locationNarrative" class="location-narrative"></div>
+                <div id="locationEvidence" class="evidence-zone"></div>
+                <section id="deductionDesk" class="deduction-desk" hidden>
+                    <p>DEDUKTIONSBRETT // ALLE BEWEISE GESICHERT</p>
+                    <h2>Was geschieht mit Jonas?</h2>
+                    <div id="deductionOptions" class="deduction-options"></div>
+                    <p id="deductionFeedback" aria-live="polite"></p>
+                </section>
+                <section id="verdictDesk" class="verdict-desk" hidden>
+                    <p>ABSCHLUSSBERICHT // DEINE ENTSCHEIDUNG</p>
+                    <h2>Wer bekommt die Wahrheit?</h2>
+                    <div id="verdictOptions" class="verdict-options"></div>
+                    <div id="caseEnding" class="case-ending" hidden></div>
+                </section>
+            </section>
+        </div>
+    </section>
+</main>
+
+<dialog id="notebookDialog" class="bar-dialog">
+    <form method="dialog"><button aria-label="Notizbuch schließen">SCHLIESSEN</button></form>
+    <p class="dialog-kicker">LOKALES NOTIZBUCH</p>
+    <h2>Wörter &amp; Beweise</h2>
+    <p>Gesicherte Wörter und Sätze bleiben nur in diesem Browser.</p>
+    <div id="notebookList"></div>
+</dialog>
+
+<template id="translatedLineTemplate">
+    <article class="translated-line">
+        <p class="line-german"></p>
+        <p class="word-gloss" aria-live="polite"></p>
+        <div class="line-tools">
+            <button class="line-translate" type="button">SPRACHHILFE 0/4</button>
+            <button class="line-save" type="button">ALS HINWEIS SICHERN</button>
+        </div>
+        <p class="line-translation"></p>
+    </article>
+</template>
+</body>
+</html>

@@ -13,6 +13,7 @@
     };
 
     let countryIndex = {};
+    let mapZoom = 1;
 
     function escapeHtml(value) {
         return String(value)
@@ -186,6 +187,29 @@
         svg.classList.add("world-svg-map");
     }
 
+    function installZoomControls() {
+        const mount = document.getElementById("worldSvgMount");
+        const controls = document.querySelectorAll("[data-map-zoom]");
+        if (!mount || !controls.length) return;
+
+        function applyZoom() {
+            mount.style.setProperty("--map-zoom", String(mapZoom));
+            mount.classList.toggle("is-zoomed", mapZoom > 1);
+        }
+
+        controls.forEach((button) => {
+            button.addEventListener("click", () => {
+                const action = button.dataset.mapZoom;
+                if (action === "in") mapZoom = Math.min(3, mapZoom + 0.25);
+                if (action === "out") mapZoom = Math.max(1, mapZoom - 0.25);
+                if (action === "reset") mapZoom = 1;
+                applyZoom();
+            });
+        });
+
+        applyZoom();
+    }
+
     function installMapDefs(svg) {
         const svgNS = "http://www.w3.org/2000/svg";
         const defs = svg.querySelector("defs") || document.createElementNS(svgNS, "defs");
@@ -233,6 +257,7 @@
             ensureResponsiveViewBox(svg);
             installMapDefs(svg);
             prepareCountryPaths(svg);
+            installZoomControls();
         } catch (error) {
             mount.innerHTML = '<p class="map-overlay-error">World SVG unavailable.</p>';
             console.error("Grand Map world SVG failed.", error);
