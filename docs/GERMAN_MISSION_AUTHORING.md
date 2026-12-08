@@ -18,9 +18,11 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 
 ## Aktuelle Dateien
 
-- `memory_node/attian/anomaliezentrum/index.html`: Barraum, Hotspots, Ermittlungsansicht und Notizbuch.
-- `scripts/anomaliezentrum.js`: Demo-Fall, Gäste, Zufallsereignisse, Übersetzungen, Wortglossar, Alchemie, Beweise und Urteile.
-- `css/style.css`: Abschnitt `ANOMALIEZENTRUM 0.6.0` für Cozy-Noir-Bar und Ermittlungsorte.
+- `memory_node/attian/anomaliezentrum/index.html`: Barraum, fokussierte Stationen, Ermittlungsansicht, Notizbuch, Einstellungen und Schichtbericht.
+- `scripts/anomaliezentrum-data.js`: geschriebene Inhalte mit stabilen IDs — Figuren, Bestellungen, Radiosignale, Fundstücke, Orte, Beweise, Hypothesen und Enden.
+- `scripts/anomaliezentrum-state.js`: versionierter lokaler Spielstand, Validierung, Migration, Autosave und Reset.
+- `scripts/anomaliezentrum.js`: Interaktions- und Rendering-Engine für Gäste, Getränke, Sprache, Stationen, Schichten und Ermittlungen.
+- `css/style.css`: Abschnitt `ANOMALIEZENTRUM 0.7.0` für die persistente Cozy-Noir-Bar und Ermittlungsorte.
 - `docs/ANOMALIEZENTRALE_WORLD_AND_PRODUCT_BIBLE.md`: verbindliche Welt-, Sprach- und AI-Roadmap.
 
 ## Der Fall-Loop
@@ -46,7 +48,7 @@ Sätze, Wörter, Beweise, Rezepte und Urteile können lokal im Notizbuch gesiche
 
 ## Nächsten Fall hinzufügen
 
-Der aktuelle Demo-Fall ist absichtlich noch in `scripts/anomaliezentrum.js` gebündelt. Nach Freigabe des Loops werden neue Fälle als eigene Datenmodule angelegt. Jeder neue Fall braucht:
+Der aktuelle Demo-Fall liegt als Inhalt in `scripts/anomaliezentrum-data.js`; die Engine kennt nur die allgemeine Interaktionslogik. Größere neue Fälle können später eigene Datenmodule erhalten. Jeder neue Fall braucht:
 
 - einen Gast mit Wunsch, Stimme und Grund, in die Bar zurückzukehren;
 - einen wörtlich funktionierenden Anomalie-Mechanismus;
@@ -58,3 +60,7 @@ Der aktuelle Demo-Fall ist absichtlich noch in `scripts/anomaliezentrum.js` geb�
 - Folgen, die später in der Bar sichtbar werden.
 
 Keine generischen Grammatikaufgaben, sichtbaren CEFR-Level, austauschbaren Questgeber oder symbolischen Erklärmonologe. Der Spieler soll die Bedeutung durch Handlung spüren und die Sprache benutzen, weil sie das Werkzeug des Falls ist.
+
+## Persistenter Schicht-Loop
+
+Jede wichtige Handlung muss über `AnomaliezentrumState.update(...)` gespeichert werden. Figuren erinnern sich über stabile Charakter-IDs an Besuche, letzte Getränke und bekannte Vorlieben. Ein Schichtwechsel setzt nur Zeit, Ort und Kundenfolge zurück; Beziehungen, Notizbuch, Beweise, Radiofunde und Bestellungen bleiben erhalten. Neue Zustandsfelder brauchen einen sicheren Standardwert in `freshState()` und eine defensive Übernahme in `hydrate()`.

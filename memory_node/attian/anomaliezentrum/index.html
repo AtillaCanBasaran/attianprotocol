@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100f0e">
 <title>DIE LETZTE LATERNE // Anomaliezentrum</title>
-<link rel="stylesheet" href="/css/style.css?v=0.6.0">
-<script src="/scripts/anomaliezentrum.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=0.7.0">
+<script src="/scripts/anomaliezentrum-data.js?v=1" defer></script>
+<script src="/scripts/anomaliezentrum-state.js?v=1" defer></script>
+<script src="/scripts/anomaliezentrum.js?v=2" defer></script>
 </head>
 <body class="anomaly-bar-page">
 <a class="skip-link" href="#barApp">Zur Theke springen</a>
@@ -14,7 +16,11 @@
 <header class="bar-topline">
     <a href="/memory_node/attian/">ATTian ARCHIV</a>
     <p><span></span>DIE LETZTE LATERNE // GEÖFFNET</p>
-    <button id="openNotebook" type="button">NOTIZBUCH <b id="notebookCount">0</b></button>
+    <div class="bar-top-actions">
+        <button id="closeShift" type="button">SCHICHT BEENDEN</button>
+        <button id="openSettings" type="button">EINSTELLUNGEN</button>
+        <button id="openNotebook" type="button">NOTIZBUCH <b id="notebookCount">0</b></button>
+    </div>
 </header>
 
 <main id="barApp" class="bar-app">
@@ -35,10 +41,12 @@
                 <div class="bar-stool stool-one" aria-hidden="true"></div>
                 <div class="bar-stool stool-two" aria-hidden="true"></div>
                 <div id="guestSilhouette" class="guest-silhouette" aria-hidden="true"><i></i><span></span></div>
+                <div id="caseClipping" class="case-clipping" aria-hidden="true"><span>4B</span><i></i></div>
 
                 <button class="bar-hotspot hotspot-radio" data-bar-action="radio" type="button"><span>ALTES RADIO</span><small>Signal prüfen</small></button>
                 <button class="bar-hotspot hotspot-alchemy" data-bar-action="alchemy" type="button"><span>ALCHEMIE-REGAL</span><small>Etwas Unkluges mischen</small></button>
                 <button class="bar-hotspot hotspot-lost" data-bar-action="lost" type="button"><span>FUNDBÜRO</span><small>Zurückgelassene Dinge</small></button>
+                <button class="bar-hotspot hotspot-caseboard" data-bar-action="caseboard" type="button"><span>FALLTAFEL</span><small>Offene Fäden</small></button>
                 <button class="bar-hotspot hotspot-door" data-bar-action="door" type="button"><span>NEBELGASSE</span><small>Die Nacht wartet</small></button>
                 <button class="bar-counter" data-bar-action="counter" type="button"><span>THEKE // GÄSTE BEDIENEN</span><small id="counterHint">Jemand wartet im Regen.</small></button>
             </section>
@@ -62,6 +70,14 @@
                 <div id="barMessage"></div>
                 <div id="barActions" class="bar-actions"></div>
             </div>
+        </section>
+
+        <section id="stationFocus" class="station-focus" hidden aria-labelledby="stationTitle">
+            <header>
+                <div><p id="stationKicker">STATION</p><h2 id="stationTitle">Arbeitsfläche</h2></div>
+                <button id="closeStation" type="button">ZURÜCK IN DEN RAUM</button>
+            </header>
+            <div id="stationBody"></div>
         </section>
     </section>
 
@@ -106,9 +122,40 @@
 <dialog id="notebookDialog" class="bar-dialog">
     <form method="dialog"><button aria-label="Notizbuch schließen">SCHLIESSEN</button></form>
     <p class="dialog-kicker">LOKALES NOTIZBUCH</p>
-    <h2>Wörter &amp; Beweise</h2>
-    <p>Gesicherte Wörter und Sätze bleiben nur in diesem Browser.</p>
+    <h2>Ermittlungsnotizbuch</h2>
+    <p>Wörter, Personen und Beweise bleiben in diesem Browser und begleiten dich durch spätere Schichten.</p>
+    <nav id="notebookTabs" class="notebook-tabs" aria-label="Notizbuchbereiche">
+        <button type="button" data-notebook-tab="vocabulary">WÖRTER</button>
+        <button type="button" data-notebook-tab="people">PERSONEN</button>
+        <button type="button" data-notebook-tab="evidence">BEWEISE</button>
+        <button type="button" data-notebook-tab="cases">AKTEN</button>
+        <button type="button" data-notebook-tab="notes">NOTIZEN</button>
+    </nav>
     <div id="notebookList"></div>
+</dialog>
+
+<dialog id="settingsDialog" class="bar-dialog settings-dialog">
+    <form method="dialog"><button aria-label="Einstellungen schließen">SCHLIESSEN</button></form>
+    <p class="dialog-kicker">BARRIEREN &amp; SPIELSTAND</p>
+    <h2>Einstellungen</h2>
+    <label>Sprachhilfe
+        <select id="assistanceSetting">
+            <option value="assisted">Begleitet — erste Hilfe offen</option>
+            <option value="standard">Standard — Hilfe auf Anfrage</option>
+            <option value="unassisted">Ungestört — Hilfe bleibt verfügbar</option>
+        </select>
+    </label>
+    <label class="setting-check"><input id="motionSetting" type="checkbox"> Bewegung reduzieren</label>
+    <label class="setting-check"><input id="muteSetting" type="checkbox"> Atmosphärische Töne stummschalten</label>
+    <button id="resetSave" class="danger-button" type="button">LOKALEN SPIELSTAND ZURÜCKSETZEN</button>
+</dialog>
+
+<dialog id="shiftDialog" class="bar-dialog shift-dialog">
+    <p class="dialog-kicker">SCHICHTBERICHT</p>
+    <h2 id="shiftReportTitle">Die Nacht wird abgeschlossen.</h2>
+    <div id="shiftReportBody"></div>
+    <button id="nextShift" class="primary-dialog-action" type="button">NÄCHSTE SCHICHT BEGINNEN</button>
+    <form method="dialog"><button>NOCH NICHT</button></form>
 </dialog>
 
 <template id="translatedLineTemplate">

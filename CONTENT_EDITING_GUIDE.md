@@ -31,7 +31,7 @@ Each archive page keeps most of its visible text in its own `index.html`. Live p
 | Grand Map | `memory_node/attian/grandmap/index.html` | Map pins, location routing, village gateway |
 | Fun Village | `memory_node/attian/fantasyvillage/index.html` + `scripts/fantasy-village.js` | Map intro, SVG POI boxes, local dossier copy, commentary |
 | Mission Log | `memory_node/attian/missionlog/index.html` | Quest cards, category data, requirements/objectives, rewards, story descriptions |
-| Anomaliezentrum | `memory_node/attian/anomaliezentrum/index.html` + `scripts/anomaliezentrum.js` | Interactive bar, ambient events, translation ladder, alchemy vocabulary, travel, evidence, deductions, and verdicts |
+| Anomaliezentrum | `memory_node/attian/anomaliezentrum/index.html` + `scripts/anomaliezentrum-data.js` + `scripts/anomaliezentrum-state.js` + `scripts/anomaliezentrum.js` | Persistent bar shifts, returning guests, drink preparation, deterministic radio, notebook, translation ladder, travel, evidence, deductions, and verdicts |
 | Anomaliezentrum Bible | `docs/ANOMALIEZENTRALE_WORLD_AND_PRODUCT_BIBLE.md` | Permanent bar setting, detective premise, recurring cast, language support, interaction rules, and AI roadmap |
 | Recommendation Engine | `scripts/recommendation-engine-data.js` | Normal recommendations, action/mood recommendations, rare events, and secondary MUSE comments |
 | Research Terminal | `memory_node/attian/researchterminal/index.html` | Research entries and filters |

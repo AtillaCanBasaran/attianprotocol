@@ -108,13 +108,15 @@ Supported interaction families include dialogue choices, missing words, sentence
 
 ## Current technical structure
 
-- `memory_node/attian/anomaliezentrum/index.html` — bar room, interactive fixtures, field-investigation shell, notebook dialog.
+- `memory_node/attian/anomaliezentrum/index.html` — bar room, focused workstations, field-investigation shell, notebook, settings, and shift-report dialogs.
 - `memory_node/attian/deutschprotocol/index.html` — compatibility redirect only.
-- `scripts/anomaliezentrum.js` — current authored demo: hospitality, ambient events, alchemy vocabulary, translation ladder, travel, evidence, deduction, and verdict state.
-- `css/style.css` — shared Attian styling plus the `ANOMALIEZENTRUM 0.6.0` cozy-noir presentation.
-- Browser-local notebook key: `attian-anomaliezentrum-notebook-v3`.
+- `scripts/anomaliezentrum-data.js` — versioned authored content: characters, orders, radio transmissions, objects, locations, evidence, hypotheses, endings, and four-stage help text.
+- `scripts/anomaliezentrum-state.js` — validated, versioned browser-local state, legacy notebook migration, autosave, subscriptions, and reset.
+- `scripts/anomaliezentrum.js` — interaction engine for hospitality, drink preparation, returning-character memory, stations, language tools, investigation, shifts, and rendering.
+- `css/style.css` — shared Attian styling plus the `ANOMALIEZENTRUM 0.7.0` persistent cozy-noir presentation.
+- Browser-local save key: `attian-anomaliezentrum-save-v1`. The old notebook key is read once for migration and is not the active model.
 
-The current one-file case is a demo. Once its loop is approved, separate the engine from versioned case-data modules before adding a large case library.
+The first case remains a demo, but authored content, persistent state, and rendering are now separate. New cases should enter the content layer and reuse the engine before any AI-generated material is introduced.
 
 ## AI backbone roadmap
 

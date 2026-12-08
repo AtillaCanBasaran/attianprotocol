@@ -1,0 +1,49 @@
+# Anomaliezentrum implementation audit
+
+## Current architecture
+
+- Buildless static HTML/CSS/JavaScript served from the repository root.
+- Canonical entry point: `memory_node/attian/anomaliezentrum/index.html`.
+- Compatibility route: `memory_node/attian/deutschprotocol/index.html` redirects to the canonical page.
+- Presentation before the milestone: the shared `css/style.css`, with an isolated `ANOMALIEZENTRUM 0.6.0` section. The implementation adds a `0.7.0` enhancement layer without discarding the room.
+- Runtime before this milestone: one `scripts/anomaliezentrum.js` file containing content, state, rendering, translations, drink interaction, fieldwork, evidence, deduction, and endings.
+- Shared Attian framing exists through `scripts/admin-assistant.js`, but the Anomaliezentrum does not currently load it. This is appropriate: Administrator and MUSE should remain occasional framing voices rather than bar staff.
+
+## Existing systems worth preserving
+
+- CSS-layered room with independently focusable counter, radio, alchemy shelf, lost-property shelf, and front door.
+- Rain, lamp, silhouette, location, and reduced-motion treatments.
+- Semantic buttons, visible focus states, live dialogue updates, and responsive layouts at 900px and 640px.
+- Clickable German word glosses and a four-stage sentence-support ladder.
+- Local notebook entries.
+- Canonical Case 01, its three destinations, three evidence records, deduction, and three verdicts.
+- Pause-and-return behavior between fieldwork and the bar.
+
+## Gaps found against `guide.md`
+
+- Only notebook entries persist; shift, character, drink, case, evidence, hypothesis, verdict, radio, and settings state are volatile.
+- Content and engine logic are coupled, making additional shifts or cases expensive and error-prone.
+- Drink preparation is a small ingredient puzzle rather than a reusable customer-order system.
+- No recurring guest can remember a prior service choice.
+- The radio and lost-property shelf produce random text instead of deterministic, revisit-able records.
+- The notebook has no people, evidence, cases, vocabulary, or personal-note sections.
+- There is no shift closing report, next-shift flow, state migration, invalid-save recovery, or visible reset control.
+- Station clicks update a dialogue panel but do not yet create a strong focused-object interaction.
+- Case evidence can be collected, but observation, interpretation, and conclusion are not yet modeled separately.
+- No production bar artwork or audio exists. Current CSS-layered art is the supported fallback and should remain functional without external assets.
+
+## Milestone priorities
+
+1. Split authored content, versioned state, and rendering into separate browser modules.
+2. Add validated autosave with migration from the notebook-only save key.
+3. Implement an in-room station focus layer with reliable return behavior.
+4. Replace the first drink choice with a compositional preparation station and clarification dialogue.
+5. Persist Frau Nebel's served drink and make her return on the next shift with a real memory check.
+6. Add shift closing reports, assistance settings, notebook sections, and reset confirmation.
+7. Preserve and reconnect Case 01 to the new state model before deepening its witness and deduction mechanics.
+
+## Milestone outcome
+
+All seven priorities above are implemented in `0.7.0`. Case 01 now also separates evidence into observation, interpretation, and reliability, and its deduction accepts two defensible readings instead of forcing a single “correct” theory.
+
+The next milestone should deepen rather than widen: add authored witness conversations and typed player language to Case 01, make the returned gloves a playable relationship callback, expand ordinary non-case bar service, and add focused automated interaction tests. Production illustration and audio remain optional enhancements; the CSS room and muted fallback continue to be the baseline.
