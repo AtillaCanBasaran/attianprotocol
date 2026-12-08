@@ -6,66 +6,97 @@
     }
 
     window.AnomaliezentrumContent = {
-        schemaVersion: 1,
+        schemaVersion: 2,
 
         glossary: {
             "abgelehnt": "rejected", "acht": "eight", "akte": "case file", "alt": "old", "alten": "old",
             "amt": "office / authority", "angst": "fear", "anomalie": "anomaly", "anrufen": "to call",
             "antwort": "answer", "augen": "eyes", "ausgeliehen": "borrowed", "außerhalb": "outside",
             "bar": "bar", "beifuß": "mugwort", "beweis": "evidence", "beweise": "evidence",
-            "bitter": "bitter", "bleibt": "remains", "brauche": "need", "draußen": "outside",
+            "bier": "beer", "bitter": "bitter", "bleibt": "remains", "brauche": "need", "draußen": "outside",
             "dunkel": "dark", "etwas": "something", "fenster": "window", "form": "form",
-            "formulare": "forms", "frau": "woman / Ms.", "gast": "guest", "grau": "gray",
+            "formulare": "forms", "frau": "woman / Ms.", "gast": "guest", "gin": "gin", "grau": "gray",
             "grauer": "gray", "heiß": "hot", "heißes": "hot", "hilfe": "help", "hinter": "behind",
             "ich": "I", "immer": "always", "jonas": "Jonas", "kaffee": "coffee", "keine": "no / none",
-            "klebt": "sticks", "kommt": "comes", "laterne": "lantern", "licht": "light", "mann": "man",
+            "kirsche": "cherry", "klebt": "sticks", "kommt": "comes", "laterne": "lantern", "licht": "light", "mann": "man", "morgen": "tomorrow",
             "milch": "milk", "minuten": "minutes", "müde": "tired", "nacht": "night", "nichts": "nothing",
             "ohne": "without", "polizei": "police", "radio": "radio", "regen": "rain", "salz": "salt",
-            "schatten": "shadow", "schwarze": "black", "schwarz": "black", "seit": "since", "später": "later",
+            "schatten": "shadow", "schwarze": "black", "schwarz": "black", "seit": "since", "später": "later", "tonic": "tonic water",
             "staub": "dust", "steht": "stands", "stunde": "hour", "süß": "sweet", "süßes": "sweet thing",
             "tasse": "cup", "tee": "tea", "theke": "bar counter", "tür": "door", "verloren": "lost",
             "verlorene": "lost", "vermisst": "missing", "wasser": "water", "warm": "warm", "warmen": "warm",
             "wartet": "waits", "wesen": "entity / being", "wohnung": "apartment", "wohnungstür": "apartment door",
-            "wörter": "words", "zeit": "time", "zimt": "cinnamon", "zucker": "sugar", "zurück": "back",
-            "zwischen": "between"
+            "wörter": "words", "zeit": "time", "zitrone": "lemon", "zimt": "cinnamon", "zucker": "sugar", "zurück": "back",
+            "zwischen": "between", "aufzug": "elevator"
         },
 
         drinks: {
             categories: [
                 {
                     id: "base", label: "BASIS", options: [
+                        { id: "none", label: "Keine Basis" },
                         { id: "coffee", label: "Kaffee" },
+                        { id: "espresso", label: "Espresso" },
                         { id: "tea", label: "Kräutertee" },
-                        { id: "water", label: "Wasser" }
+                        { id: "water", label: "Wasser" },
+                        { id: "cola", label: "Cola" },
+                        { id: "ginger", label: "Ingwerlimonade" },
+                        { id: "orange", label: "Orangensaft" },
+                        { id: "beer", label: "Bier" },
+                        { id: "wine", label: "Rotwein" }
+                    ]
+                },
+                {
+                    id: "spirit", label: "SPIRITUOSE", options: [
+                        { id: "none", label: "Alkoholfrei" },
+                        { id: "gin", label: "Gin" },
+                        { id: "rum", label: "Rum" },
+                        { id: "vodka", label: "Wodka" },
+                        { id: "whisky", label: "Whisky" }
+                    ]
+                },
+                {
+                    id: "mixer", label: "MIXER", options: [
+                        { id: "none", label: "Ohne Mixer" },
+                        { id: "tonic", label: "Tonic" },
+                        { id: "soda", label: "Sodawasser" },
+                        { id: "cola", label: "Cola" },
+                        { id: "orange", label: "Orangensaft" }
                     ]
                 },
                 {
                     id: "temperature", label: "TEMPERATUR", options: [
                         { id: "hot", label: "Heiß" },
-                        { id: "cold", label: "Kalt" }
+                        { id: "cold", label: "Kalt" },
+                        { id: "iced", label: "Auf Eis" }
                     ]
                 },
                 {
                     id: "milk", label: "MILCH", options: [
                         { id: "none", label: "Ohne Milch" },
-                        { id: "milk", label: "Mit Milch" }
+                        { id: "milk", label: "Mit Milch" },
+                        { id: "oat", label: "Mit Hafermilch" }
                     ]
                 },
                 {
                     id: "sweetness", label: "SÜSSE", options: [
                         { id: "none", label: "Ungesüßt" },
-                        { id: "sugar", label: "Mit Zucker" }
+                        { id: "sugar", label: "Mit Zucker" },
+                        { id: "honey", label: "Mit Honig" }
                     ]
                 },
                 {
                     id: "spice", label: "ZUSATZ", options: [
                         { id: "none", label: "Ohne Zusatz" },
                         { id: "cinnamon", label: "Zimt" },
-                        { id: "mugwort", label: "Beifuß" }
+                        { id: "mugwort", label: "Beifuß" },
+                        { id: "lemon", label: "Zitrone" },
+                        { id: "cherry", label: "Kirsche" },
+                        { id: "salt", label: "Salzrand" }
                     ]
                 }
             ],
-            defaults: { base: "coffee", temperature: "hot", milk: "none", sweetness: "none", spice: "none" }
+            defaults: { base: "coffee", spirit: "none", mixer: "none", temperature: "hot", milk: "none", sweetness: "none", spice: "none" }
         },
 
         characters: {
@@ -73,7 +104,8 @@
                 id: "frau_nebel",
                 name: "Frau Nebel",
                 role: "Nachbarin aus Haus 4B",
-                preferredDrink: { base: "coffee", temperature: "hot", milk: "none", sweetness: "none", spice: "none" },
+                sceneType: "job",
+                preferredDrink: { base: "coffee", spirit: "none", mixer: "none", temperature: "hot", milk: "none", sweetness: "none", spice: "none" },
                 acceptableDrink: { temperature: "hot", sweetness: "none" },
                 firstOrder: line(
                     "nebel.order.first",
@@ -100,7 +132,8 @@
                 id: "emil_krauss",
                 name: "Emil Krauß",
                 role: "Nachtschalter, Amt für verlorene Zeit",
-                preferredDrink: { base: "tea", temperature: "hot", milk: "none", sweetness: "none", spice: "none" },
+                sceneType: "conversation",
+                preferredDrink: { base: "tea", spirit: "none", mixer: "none", temperature: "hot", milk: "none", sweetness: "none", spice: "none" },
                 order: line(
                     "emil.order.first",
                     "Nur einen heißen Kräutertee. Ohne Zucker. Im Amt war heute nichts unmöglich, nur schlecht abgeheftet.",
@@ -108,13 +141,15 @@
                     "Heißer Tee. Kein Zucker. Schlechter Arbeitstag.",
                     "Only einen heißen Kräutertee. Ohne Zucker. At the office nothing was impossible today, only badly filed.",
                     "Just a hot herbal tea. No sugar. Nothing at the office was impossible today, only badly filed."
-                )
+                ),
+                afterDrink: line("emil.after", "Im Amt verschwinden keine Akten. Sie wechseln nur die Abteilung, bis niemand mehr verantwortlich ist. Kennen Sie das Gefühl?", "Emil spricht über Verantwortung im Amt.", "Akten wandern. Niemand verantwortlich.", "At the Amt, files never disappear. They just change Abteilung until nobody is responsible.", "At the office, files never disappear. They only change departments until no one is responsible. Do you know the feeling?")
             },
             mara_kraehe: {
                 id: "mara_kraehe",
                 name: "Mara Krähe",
                 role: "Nachtkurierin",
-                preferredDrink: { base: "coffee", temperature: "hot", milk: "milk", sweetness: "none", spice: "none" },
+                sceneType: "drink",
+                preferredDrink: { base: "coffee", spirit: "none", mixer: "none", temperature: "hot", milk: "milk", sweetness: "none", spice: "none" },
                 order: line(
                     "mara.order.first",
                     "Kaffee, heiß, ein wenig Milch. Keinen Zucker. Ich habe noch drei Adressen, von denen zwei offiziell nicht existieren.",
@@ -122,8 +157,35 @@
                     "Heißer Kaffee. Milch. Kein Zucker. Seltsame Adressen.",
                     "Kaffee, hot, a little Milch. No sugar. I still have three addresses, two of which officially do not exist.",
                     "Coffee, hot, with a little milk. No sugar. I still have three addresses, two of which officially do not exist."
-                )
+                ),
+                afterDrink: line("mara.after", "Danke. Eine gute Bestellung ist eine Adresse, die tatsächlich existiert.", "Mara bedankt sich. Sie vergleicht das Getränk mit einer richtigen Adresse.", "Danke. Getränk richtig.", "Danke. A good Bestellung is an address that actually exists.", "Thank you. A good order is like an address that actually exists.")
+            },
+            rudi: {
+                id: "rudi",
+                name: "Hausmeister Rudi",
+                role: "Stammgast · Repariert unmögliche Gebäude",
+                sceneType: "regular",
+                preferredDrink: { base: "beer", spirit: "none", mixer: "none", temperature: "cold", milk: "none", sweetness: "none", spice: "lemon" },
+                acceptableDrink: { base: "beer", temperature: "cold" },
+                order: line("rudi.order", "Das Übliche. Kaltes Bier, Zitrone. Und stellen Sie keine Fragen über den dritten Keller. Das Haus hat nur zwei.", "Rudi möchte kaltes Bier mit Zitrone. Er erwähnt einen Keller, den es nicht geben sollte.", "Kaltes Bier. Zitrone. Seltsamer Keller.", "Das Übliche: cold Bier with Zitrone. Do not ask about the third Keller.", "The usual: cold beer with lemon. And do not ask about the third basement. The building only has two."),
+                afterDrink: line("rudi.after", "Sie erinnern sich. Gut. Dann kann ich Ihnen anvertrauen, dass die Rohre seit Dienstag meinen Namen kennen.", "Rudi vertraut dir, weil du seine Bestellung kennst. Die Rohre sprechen seinen Namen.", "Bestellung richtig. Rohre kennen Rudi.", "You remembered. The Rohre have known my name since Tuesday.", "You remembered. Good. Then I can tell you that the pipes have known my name since Tuesday.")
+            },
+            herr_voss: {
+                id: "herr_voss",
+                name: "Herr Voß",
+                role: "Neukunde · Versicherungsprüfer",
+                sceneType: "job",
+                preferredDrink: { base: "none", spirit: "gin", mixer: "tonic", temperature: "iced", milk: "none", sweetness: "none", spice: "lemon" },
+                acceptableDrink: { spirit: "gin", mixer: "tonic", temperature: "iced" },
+                order: line("voss.order", "Gin Tonic. Viel Eis, Zitrone. Ich brauche einen klaren Kopf für einen Aufzug, der Menschen immer in das Stockwerk ihrer größten Ausrede bringt.", "Herr Voß möchte Gin Tonic mit Eis und Zitrone. Ein seltsamer Aufzug bringt Menschen zu ihren Ausreden.", "Gin Tonic. Eis. Zitrone. Aufzug ist anomal.", "Gin Tonic, viel Eis, Zitrone. I need help with an Aufzug that stops at your biggest excuse.", "Gin and tonic with plenty of ice and lemon. I need a clear head for an elevator that takes people to the floor of their greatest excuse."),
+                afterDrink: line("voss.after", "Der Aufzug steht im Verwaltungsbau am Ring. Die Tasten tragen keine Zahlen, sondern Sätze: später, morgen, wenn ich bereit bin. Nehmen Sie den Auftrag an?", "Der Aufzug hat Wörter statt Zahlen. Herr Voß bietet einen Ermittlungsauftrag an.", "Aufzug mit Ausreden. Auftrag möglich.", "The elevator buttons say später, morgen, wenn ich bereit bin. Will you take the Auftrag?", "The elevator is in the administrative building. Its buttons show excuses instead of numbers: later, tomorrow, when I am ready. Will you take the job?")
             }
+        },
+
+        customerQueues: {
+            1: ["frau_nebel", "mara_kraehe", "emil_krauss", "herr_voss"],
+            2: ["frau_nebel", "rudi", "emil_krauss", "herr_voss"],
+            default: ["rudi", "mara_kraehe", "emil_krauss", "herr_voss"]
         },
 
         introLine: line(
@@ -147,6 +209,26 @@
                 line: line("radio.community.913.line", "Heute sprechen wir über Dinge, die Menschen in Bars vergessen: Handschuhe, Namen und gelegentlich den Grund, warum sie gekommen sind.", "Die Sendung handelt von Dingen, die Menschen in Bars vergessen.", "Menschen vergessen Dinge in Bars.", "Tonight we talk about Dinge people forget in bars: gloves, names, and sometimes why they came.", "Tonight we discuss things people forget in bars: gloves, names, and occasionally why they came.")
             },
             {
+                id: "radio.news.955", frequency: "95.5", category: "NACHRICHTEN",
+                title: "Stadtnachrichten zur vollen Stunde",
+                line: line("radio.news.955.line", "Die Linie 3 fährt wieder planmäßig. Das Bürgeramt bittet darum, Formulare nicht persönlich zu nehmen.", "Die Bahn fährt normal. Das Bürgeramt warnt vor Formularen.", "Bahn normal. Formulare unfreundlich.", "Linie 3 is running normally. Please do not take the Formulare personally.", "Line 3 is running normally again. The municipal office asks citizens not to take its forms personally.")
+            },
+            {
+                id: "radio.report.986", frequency: "98.6", category: "LAGEBERICHT",
+                title: "Amtlicher Nachtbericht",
+                line: line("radio.report.986.line", "Keine ungewöhnlichen Vorkommnisse in der Nebelgasse. Diese Meldung wurde dreimal korrigiert und einmal angefleht.", "Der Bericht behauptet, dass nichts Seltsames passiert. Er wurde oft geändert.", "Alles normal, sagt der falsche Bericht.", "No unusual events in Nebelgasse. This report was corrected three times und begged once.", "No unusual incidents have occurred in Nebelgasse. This report has been corrected three times and begged once.")
+            },
+            {
+                id: "radio.corrupt.1012", frequency: "101.2", category: "KORRUMPIERT", corrupted: true,
+                title: "Signal ohne Sendemast",
+                line: line("radio.corrupt.1012.line", "—hörst du— die Laterne kennt deinen Namen —nicht antworten— Tisch sieben ist seit Jahren leer—", "Ein beschädigtes Signal spricht direkt mit dir. Es warnt vor Tisch sieben.", "Signal kennt dich. Nicht antworten.", "—can you hear— die Laterne knows your name —do not answer— table seven is empty—", "—can you hear me— the lantern knows your name —do not answer— table seven has been empty for years—")
+            },
+            {
+                id: "radio.music.1039", frequency: "103.9", category: "MUSIK",
+                title: "Nachtjazz und schlechte Entscheidungen",
+                line: line("radio.music.1039.line", "Als Nächstes: ein Lied für alle, die nur auf einen Drink bleiben wollten.", "Jetzt kommt Musik für Menschen, die länger in der Bar bleiben.", "Musik. Gäste bleiben länger.", "Next: ein Lied for everyone who only wanted one Drink.", "Up next: a song for everyone who only intended to stay for one drink.")
+            },
+            {
                 id: "radio.case01.1077", frequency: "107.7", category: "UNBESTÄTIGT",
                 title: "Zeitmeldung ohne Absender",
                 requiresEvidence: "shadow",
@@ -166,6 +248,43 @@
                 description: line("lost.key.future.desc", "Ein glatter Messingschlüssel. Das Etikett nennt Nebelgasse 13, zweiter Hintereingang. Das Gebäude hat keinen zweiten Hintereingang.", "Ein Schlüssel nennt eine Tür, die es nicht gibt.", "Schlüssel. Falsche Tür.", "A smooth brass Schlüssel. The label names a second back entrance that does not exist.", "A smooth brass key. Its label names a second rear entrance at Nebelgasse 13. The building has no second rear entrance.")
             }
         ],
+
+        uiTranslations: {
+            "DIE LETZTE LATERNE // GEÖFFNET": ["Die Bar ist geöffnet.", "THE LAST LANTERN // OPEN"],
+            "SCHICHT BEENDEN": ["Die aktuelle Nacht abschließen.", "END SHIFT"],
+            "EINSTELLUNGEN": ["Optionen für Sprache, Bewegung und Ton.", "SETTINGS"],
+            "NOTIZBUCH": ["Deine gespeicherten Wörter, Personen, Beweise und Akten.", "NOTEBOOK"],
+            "SPRACHLINSE": ["Aktivieren, dann jeden Text anklicken.", "LANGUAGE LENS"],
+            "ALTES RADIO": ["Ein Radio mit normalen und anomalen Sendern.", "OLD RADIO"],
+            "GETRÄNKELABOR": ["Getränke und besondere Mischungen vorbereiten.", "DRINK LAB"],
+            "FUNDBÜRO": ["Hier liegen vergessene Gegenstände.", "LOST PROPERTY"],
+            "FALLTAFEL": ["Eine Übersicht über Hinweise und offene Fragen.", "CASE BOARD"],
+            "ERMITTLUNGSTISCH": ["Akten vorbereiten und Außendienst beginnen.", "INVESTIGATION DESK"],
+            "NEBELGASSE": ["Die Straße vor der Bar.", "FOG ALLEY"],
+            "THEKE // GÄSTE BEDIENEN": ["Zur Theke gehen und mit einem Gast sprechen.", "COUNTER // SERVE GUESTS"],
+            "Signal prüfen": ["Einen Radiosender einstellen.", "Check signal"],
+            "Vorbestellen & mischen": ["Ein Getränk schon vor der Bestellung vorbereiten.", "Pre-mix and prepare"],
+            "Zurückgelassene Dinge": ["Gegenstände, die Gäste vergessen haben.", "Things left behind"],
+            "Offene Fäden": ["Noch ungelöste Teile eines Falls.", "Loose ends"],
+            "Akten & Außendienst": ["Dokumente und Ermittlungen außerhalb der Bar.", "Files and fieldwork"],
+            "Die Nacht wartet": ["Draußen können Ereignisse oder Aufgaben beginnen.", "The night is waiting"],
+            "Deine Rolle": ["Was du in dieser Welt bist.", "Your role"],
+            "Barkeeper · Privatdetektiv": ["Du bedienst Gäste und untersuchst Anomalien.", "Bartender · Private detective"],
+            "Offene Akte": ["Ein Fall, der noch nicht abgeschlossen ist.", "Open case"],
+            "Beweise": ["Gesicherte Beobachtungen und Gegenstände.", "Evidence"],
+            "Gaststatus": ["Wer gerade in der Bar wartet.", "Guest status"],
+            "ZURÜCK IN DEN RAUM": ["Die fokussierte Station verlassen.", "BACK TO THE ROOM"],
+            "GETRÄNK ZUBEREITEN": ["Die Zutaten der Bestellung auswählen.", "PREPARE DRINK"],
+            "DAS GLEICHE WIE LETZTES MAL": ["Die zuletzt gespeicherte Bestellung servieren.", "THE SAME AS LAST TIME"],
+            "NÄCHSTEN GAST BEGRÜSSEN": ["Die nächste Person an die Theke holen.", "GREET NEXT GUEST"],
+            "ERMITTLUNG FORTSETZEN": ["Zum aktiven Außendienst zurückkehren.", "CONTINUE INVESTIGATION"],
+            "AKTE ANNEHMEN": ["Den Auftrag als offenen Fall speichern.", "ACCEPT CASE"],
+            "DOKUMENTE VORBEREITEN": ["Das Aufnahmeformular und den Einsatzplan erstellen.", "PREPARE DOCUMENTS"],
+            "AUSSENDIENST BEGINNEN": ["Die Bar verlassen und einen Ermittlungsort besuchen.", "START FIELDWORK"],
+            "SENDUNG PROTOKOLLIEREN": ["Den Radiospruch im Notizbuch speichern.", "LOG BROADCAST"],
+            "SERVIEREN": ["Das ausgewählte Getränk übergeben.", "SERVE"],
+            "FÜR SPÄTER VORBEREITEN": ["Die Mischung für einen bekannten Gast bereithalten.", "PREPARE FOR LATER"]
+        },
 
         locations: {
             bar: {

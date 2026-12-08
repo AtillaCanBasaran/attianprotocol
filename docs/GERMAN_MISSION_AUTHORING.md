@@ -22,7 +22,7 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 - `scripts/anomaliezentrum-data.js`: geschriebene Inhalte mit stabilen IDs — Figuren, Bestellungen, Radiosignale, Fundstücke, Orte, Beweise, Hypothesen und Enden.
 - `scripts/anomaliezentrum-state.js`: versionierter lokaler Spielstand, Validierung, Migration, Autosave und Reset.
 - `scripts/anomaliezentrum.js`: Interaktions- und Rendering-Engine für Gäste, Getränke, Sprache, Stationen, Schichten und Ermittlungen.
-- `css/style.css`: Abschnitt `ANOMALIEZENTRUM 0.7.0` für die persistente Cozy-Noir-Bar und Ermittlungsorte.
+- `css/style.css`: Abschnitt `ANOMALIEZENTRUM 0.8.0` für die persistente Cozy-Noir-Bar, Gastbühne, Sprachlinse und Ermittlungsorte.
 - `docs/ANOMALIEZENTRALE_WORLD_AND_PRODUCT_BIBLE.md`: verbindliche Welt-, Sprach- und AI-Roadmap.
 
 ## Der Fall-Loop
@@ -60,6 +60,12 @@ Der aktuelle Demo-Fall liegt als Inhalt in `scripts/anomaliezentrum-data.js`; di
 - Folgen, die später in der Bar sichtbar werden.
 
 Keine generischen Grammatikaufgaben, sichtbaren CEFR-Level, austauschbaren Questgeber oder symbolischen Erklärmonologe. Der Spieler soll die Bedeutung durch Handlung spüren und die Sprache benutzen, weil sie das Werkzeug des Falls ist.
+
+## Gast-Szenarien und Vorbestellungen
+
+`customerQueues` in `scripts/anomaliezentrum-data.js` bestimmt die Gäste einer Schicht. Jeder Charakter besitzt einen `sceneType` (`drink`, `conversation`, `regular` oder `job`), eine natürliche Bestellung, eine bevorzugte Mischung und optional ein Gespräch nach dem Servieren. Das Getränkelabor darf Mischungen vor dem Gespräch speichern. Stimmen sie mit der Vorliebe überein, steigt die Beziehung; die vorbereitete Mischung erscheint danach direkt in der Gastbühne.
+
+Die globale Sprachlinse nutzt zuerst authored Satzübersetzungen, dann `uiTranslations` und zuletzt Wort-Hinweise aus dem Glossar. Neue wichtige Interface-Texte sollten deshalb immer einen natürlichen Eintrag in `uiTranslations` erhalten.
 
 ## Persistenter Schicht-Loop
 

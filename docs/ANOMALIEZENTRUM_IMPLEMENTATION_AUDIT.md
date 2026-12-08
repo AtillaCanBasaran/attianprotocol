@@ -46,4 +46,6 @@
 
 All seven priorities above are implemented in `0.7.0`. Case 01 now also separates evidence into observation, interpretation, and reliability, and its deduction accepts two defensible readings instead of forcing a single “correct” theory.
 
-The next milestone should deepen rather than widen: add authored witness conversations and typed player language to Case 01, make the returned gloves a playable relationship callback, expand ordinary non-case bar service, and add focused automated interaction tests. Production illustration and audio remain optional enhancements; the CSS room and muted fallback continue to be the baseline.
+The `0.8.0` follow-up widens the usable bar foundation with four customer encounter types, a pre-emptive drink laboratory, seven manual radio channels, a global language lens, and an investigation/document-preparation desk. It also introduces the intake and document stage for Case 02, “Der Aufzug der Ausreden”; its fieldwork is deliberately identified as future work instead of presented as finished.
+
+The next milestone should deepen Case 01 with authored witness conversations and typed player language, make returned lost property a stronger relationship callback, and add focused automated interaction tests. Production illustration and audio remain optional enhancements; the CSS room and muted fallback continue to be the baseline.

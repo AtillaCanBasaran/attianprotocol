@@ -11265,3 +11265,87 @@ body.german-protocol-page {
     .station-focus > header { align-items: flex-start; flex-direction: column; }
     .drink-builder { grid-template-columns: 1fr; }
 }
+
+/* ================================================================
+   ANOMALIEZENTRUM 0.8.0 — customers, language lens, field desk
+   ================================================================ */
+.hotspot-investigation { top: 17%; right: 15%; }
+.bar-top-actions #toggleLanguageLens.active { border-color: var(--bar-teal); color: #b7e4dc; background: rgba(113,148,142,.16); }
+.language-lens-active button:not(#toggleLanguageLens):not(#closeLanguageLens),
+.language-lens-active a,
+.language-lens-active p,
+.language-lens-active h1,
+.language-lens-active h2,
+.language-lens-active h3,
+.language-lens-active span,
+.language-lens-active small,
+.language-lens-active dt,
+.language-lens-active dd,
+.language-lens-active label,
+.language-lens-active legend { cursor: help !important; }
+.language-lens-active button:not(#toggleLanguageLens):not(#closeLanguageLens):hover,
+.language-lens-active p:hover,
+.language-lens-active h1:hover,
+.language-lens-active h2:hover,
+.language-lens-active h3:hover { outline: 1px dashed var(--bar-teal); outline-offset: 3px; }
+.language-lens-panel { position: fixed; z-index: 90; right: 18px; bottom: 18px; width: min(460px,calc(100% - 36px)); border: 1px solid rgba(113,148,142,.62); padding: 16px; color: var(--bar-paper); background: rgba(12,17,17,.97); box-shadow: 0 24px 80px rgba(0,0,0,.7); }
+.language-lens-panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(113,148,142,.25); padding-bottom: 9px; }
+.language-lens-panel header span { color: var(--bar-teal); font-size: .75rem; letter-spacing: .12em; }
+.language-lens-panel p { margin: 11px 0 0; line-height: 1.5; }
+.language-lens-panel .lens-original { color: var(--bar-warm); font-family: Georgia,serif; font-size: 1.08rem; }
+.language-lens-panel .lens-simple { color: #b7b4aa; }
+.language-lens-panel .lens-english { border-left: 2px solid var(--bar-amber); padding-left: 10px; color: #d3c3a9; }
+
+.customer-stage { display: grid; grid-template-columns: minmax(180px,30%) 1fr; min-height: 390px; border: 1px solid rgba(215,168,95,.18); background: linear-gradient(110deg,rgba(8,10,10,.88),rgba(40,31,25,.5)); }
+.customer-portrait { position: relative; min-height: 390px; overflow: hidden; border-right: 1px solid rgba(215,168,95,.18); background: radial-gradient(circle at 50% 30%,rgba(215,168,95,.16),transparent 28%),linear-gradient(#1b2020,#0d1010); }
+.customer-portrait i { position: absolute; top: 16%; left: 50%; width: 78px; height: 92px; border-radius: 48% 48% 42% 42%; background: #070909; transform: translateX(-50%); box-shadow: 0 94px 0 42px #080a0a; }
+.customer-portrait span { position: absolute; inset: 0; background: linear-gradient(110deg,transparent 35%,rgba(215,168,95,.08) 48%,transparent 60%); }
+.customer-file { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; align-self: start; border-bottom: 1px solid rgba(215,168,95,.14); padding: 16px 20px; }
+.customer-file span { flex: 1 1 100%; color: var(--bar-teal); font-size: .78rem; letter-spacing: .08em; }
+.customer-file strong { color: var(--bar-warm); }
+.customer-file small { color: #7e7c74; }
+.customer-dialogue { grid-column: 2; padding: 18px 20px 8px; }
+.customer-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; align-self: end; padding: 16px 20px 22px; }
+.prep-guest-grid,
+.investigation-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 20px 0; }
+.prep-guest-grid article,
+.investigation-cards article { border: 1px solid rgba(215,168,95,.17); padding: 17px; background: rgba(215,168,95,.035); }
+.prep-guest-grid article > span,
+.investigation-cards article > span { color: var(--bar-teal); font-size: .72rem; letter-spacing: .1em; }
+.prep-guest-grid h3,
+.investigation-cards h3 { margin: 8px 0; color: var(--bar-warm); font: 400 1.3rem Georgia,serif; }
+.prep-guest-grid p,
+.investigation-cards p { color: #aaa69b; line-height: 1.5; }
+.prep-guest-grid small { display: block; min-height: 34px; margin-bottom: 12px; color: #77776f; line-height: 1.4; }
+.investigation-cards dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; border-block: 1px solid rgba(215,168,95,.1); padding: 12px 0; color: #aaa69b; }
+.investigation-cards dd { margin: 0; color: var(--bar-paper); }
+.investigation-cards button { margin: 8px 8px 0 0; }
+.investigation-cards button.muted { opacity: .45; cursor: not-allowed; }
+.radio-dial { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin-bottom: 12px; border: 1px solid rgba(215,168,95,.18); padding: 14px; background: #0c0f0f; text-align: center; }
+.radio-dial span { grid-column: 1 / -1; color: #74756f; font-size: .7rem; letter-spacing: .12em; }
+.radio-dial strong { color: var(--bar-warm); font: 400 1.6rem Georgia,serif; }
+.radio-dial small { grid-column: 2; color: var(--bar-teal); }
+.station-transmission.corrupted { border-color: rgba(178,81,69,.65); background: repeating-linear-gradient(105deg,rgba(178,81,69,.04) 0 2px,transparent 2px 8px),#111414; }
+.signal-warning { border-left: 3px solid var(--bar-red); padding: 10px 12px; color: #d89c92; }
+.drink-builder { grid-template-columns: repeat(4,minmax(0,1fr)); }
+
+@media (max-width: 900px) {
+    .customer-stage { grid-template-columns: 160px 1fr; }
+    .drink-builder { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+    .bar-top-actions #toggleLanguageLens { display: inline-block; }
+    .hotspot-investigation { top: 33%; right: 4%; }
+    .customer-stage { display: block; }
+    .customer-portrait { min-height: 240px; border-right: 0; border-bottom: 1px solid rgba(215,168,95,.18); }
+    .customer-file,
+    .customer-dialogue,
+    .customer-actions { display: flex; }
+    .customer-dialogue { display: block; }
+    .prep-guest-grid,
+    .investigation-cards,
+    .drink-builder { grid-template-columns: 1fr; }
+    .radio-dial { grid-template-columns: 1fr 1fr; }
+    .radio-dial strong,
+    .radio-dial small { grid-column: 1 / -1; }
+}

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100f0e">
 <title>DIE LETZTE LATERNE // Anomaliezentrum</title>
-<link rel="stylesheet" href="/css/style.css?v=0.7.0">
-<script src="/scripts/anomaliezentrum-data.js?v=1" defer></script>
-<script src="/scripts/anomaliezentrum-state.js?v=1" defer></script>
-<script src="/scripts/anomaliezentrum.js?v=2" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=0.8.0">
+<script src="/scripts/anomaliezentrum-data.js?v=2" defer></script>
+<script src="/scripts/anomaliezentrum-state.js?v=2" defer></script>
+<script src="/scripts/anomaliezentrum.js?v=3" defer></script>
 </head>
 <body class="anomaly-bar-page">
 <a class="skip-link" href="#barApp">Zur Theke springen</a>
@@ -17,6 +17,7 @@
     <a href="/memory_node/attian/">ATTian ARCHIV</a>
     <p><span></span>DIE LETZTE LATERNE // GEÖFFNET</p>
     <div class="bar-top-actions">
+        <button id="toggleLanguageLens" type="button" aria-pressed="false">SPRACHLINSE</button>
         <button id="closeShift" type="button">SCHICHT BEENDEN</button>
         <button id="openSettings" type="button">EINSTELLUNGEN</button>
         <button id="openNotebook" type="button">NOTIZBUCH <b id="notebookCount">0</b></button>
@@ -44,9 +45,10 @@
                 <div id="caseClipping" class="case-clipping" aria-hidden="true"><span>4B</span><i></i></div>
 
                 <button class="bar-hotspot hotspot-radio" data-bar-action="radio" type="button"><span>ALTES RADIO</span><small>Signal prüfen</small></button>
-                <button class="bar-hotspot hotspot-alchemy" data-bar-action="alchemy" type="button"><span>ALCHEMIE-REGAL</span><small>Etwas Unkluges mischen</small></button>
+                <button class="bar-hotspot hotspot-alchemy" data-bar-action="alchemy" type="button"><span>GETRÄNKELABOR</span><small>Vorbestellen &amp; mischen</small></button>
                 <button class="bar-hotspot hotspot-lost" data-bar-action="lost" type="button"><span>FUNDBÜRO</span><small>Zurückgelassene Dinge</small></button>
                 <button class="bar-hotspot hotspot-caseboard" data-bar-action="caseboard" type="button"><span>FALLTAFEL</span><small>Offene Fäden</small></button>
+                <button class="bar-hotspot hotspot-investigation" data-bar-action="investigation" type="button"><span>ERMITTLUNGSTISCH</span><small>Akten &amp; Außendienst</small></button>
                 <button class="bar-hotspot hotspot-door" data-bar-action="door" type="button"><span>NEBELGASSE</span><small>Die Nacht wartet</small></button>
                 <button class="bar-counter" data-bar-action="counter" type="button"><span>THEKE // GÄSTE BEDIENEN</span><small id="counterHint">Jemand wartet im Regen.</small></button>
             </section>
@@ -118,6 +120,13 @@
         </div>
     </section>
 </main>
+
+<aside id="languageLensPanel" class="language-lens-panel" hidden aria-live="polite">
+    <header><span>SPRACHLINSE // AKTIV</span><button id="closeLanguageLens" type="button" aria-label="Sprachlinse schließen">SCHLIESSEN</button></header>
+    <p id="lensOriginal" class="lens-original"></p>
+    <p id="lensSimple" class="lens-simple"></p>
+    <p id="lensEnglish" class="lens-english"></p>
+</aside>
 
 <dialog id="notebookDialog" class="bar-dialog">
     <form method="dialog"><button aria-label="Notizbuch schließen">SCHLIESSEN</button></form>
