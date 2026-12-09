@@ -108,15 +108,15 @@ Supported interaction families include dialogue choices, missing words, sentence
 
 ## Current technical structure
 
-- `memory_node/attian/anomaliezentrum/index.html` — bar room, focused workstations, field-investigation shell, notebook, settings, and shift-report dialogs.
+- `memory_node/attian/anomaliezentrum/index.html` — current simplified environment shell, image-mapped interaction zones, and compact scene panel.
+- `memory_node/attian/anomaliezentrum/bar.png` — current placeholder room artwork and spatial source of truth for interaction placement.
 - `memory_node/attian/deutschprotocol/index.html` — compatibility redirect only.
-- `scripts/anomaliezentrum-data.js` — versioned authored content: characters, orders, radio transmissions, objects, locations, evidence, hypotheses, endings, and four-stage help text.
-- `scripts/anomaliezentrum-state.js` — validated, versioned browser-local state, legacy notebook migration, autosave, subscriptions, and reset.
-- `scripts/anomaliezentrum.js` — interaction engine for hospitality, drink preparation, returning-character memory, stations, language tools, investigation, shifts, and rendering.
-- `css/style.css` — shared Attian styling plus the `ANOMALIEZENTRUM 0.8.0` persistent cozy-noir presentation.
-- Browser-local save key: `attian-anomaliezentrum-save-v1`. The old notebook key is read once for migration and is not the active model.
+- `scripts/anomaliezentrum-data.js` and `scripts/anomaliezentrum-state.js` — retained language/content foundation for a later reintegration; intentionally not loaded by the current design prototype.
+- `scripts/anomaliezentrum.js` — compact English demo for patron conversations, pre-made drinks, manual radio tuning, case preparation, and placeholder field scenes.
+- `css/style.css` — shared Attian styling plus the `THE LAST LANTERN 0.9.0` image-led room presentation.
+- Browser-local prototype key: `attian-lantern-environment-demo-v1`.
 
-The current vertical slice also includes a global language lens for non-dialogue interface text, deterministic multi-guest queues, pre-emptive drink preparation, manual radio tuning, and an investigation desk that separates accepting a case, preparing its documents, and beginning fieldwork.
+The current `0.9.0` slice deliberately puts German-learning presentation aside while spatial design and interaction are tested. The deeper language modules remain in the repository so the accepted room design can receive them later without reconstructing the content work.
 
 The first case remains a demo, but authored content, persistent state, and rendering are now separate. New cases should enter the content layer and reuse the engine before any AI-generated material is introduced.
 

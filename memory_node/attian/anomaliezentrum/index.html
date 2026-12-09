@@ -1,181 +1,75 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100f0e">
-<title>DIE LETZTE LATERNE // Anomaliezentrum</title>
-<link rel="stylesheet" href="/css/style.css?v=0.8.0">
-<script src="/scripts/anomaliezentrum-data.js?v=2" defer></script>
-<script src="/scripts/anomaliezentrum-state.js?v=2" defer></script>
-<script src="/scripts/anomaliezentrum.js?v=3" defer></script>
+<meta name="theme-color" content="#120c08">
+<title>The Last Lantern // Bar Prototype</title>
+<link rel="stylesheet" href="/css/style.css?v=0.9.0">
+<script src="/scripts/anomaliezentrum.js?v=4" defer></script>
 </head>
-<body class="anomaly-bar-page">
-<a class="skip-link" href="#barApp">Zur Theke springen</a>
+<body class="lantern-demo-page">
+<a class="skip-link" href="#roomStage">Enter the bar</a>
 
-<header class="bar-topline">
-    <a href="/memory_node/attian/">ATTian ARCHIV</a>
-    <p><span></span>DIE LETZTE LATERNE // GEÖFFNET</p>
-    <div class="bar-top-actions">
-        <button id="toggleLanguageLens" type="button" aria-pressed="false">SPRACHLINSE</button>
-        <button id="closeShift" type="button">SCHICHT BEENDEN</button>
-        <button id="openSettings" type="button">EINSTELLUNGEN</button>
-        <button id="openNotebook" type="button">NOTIZBUCH <b id="notebookCount">0</b></button>
-    </div>
+<header class="lantern-demo-topbar">
+    <a href="/memory_node/attian/">ATTian Archive</a>
+    <div><span class="open-light"></span><p>The Last Lantern</p><small>Nebelgasse 13 · Open after dark</small></div>
+    <button id="resetDemo" type="button">Reset night</button>
 </header>
 
-<main id="barApp" class="bar-app">
-    <section id="barHub" class="bar-hub" aria-labelledby="barTitle">
-        <header class="bar-title-card">
-            <p>ANOMALIEZENTRUM // NACHTSCHICHT</p>
-            <h1 id="barTitle">Die Letzte Laterne</h1>
-            <span>Regen draußen. Licht drinnen. Seltsame Fälle wie immer.</span>
-        </header>
-
-        <div class="bar-layout">
-            <section class="bar-room" aria-label="Interaktive Bar">
-                <div class="bar-wall-sign"><span>LETZTE</span><strong>LATERNE</strong><small>GETRÄNKE · DISKRETION · ERMITTLUNGEN</small></div>
-                <div class="bar-window" aria-hidden="true"><i></i><i></i><i></i><i></i><span>NEBELGASSE 13</span></div>
-                <div class="bar-shelf shelf-one" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="bar-shelf shelf-two" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                <div class="bar-lamp" aria-hidden="true"><i></i></div>
-                <div class="bar-stool stool-one" aria-hidden="true"></div>
-                <div class="bar-stool stool-two" aria-hidden="true"></div>
-                <div id="guestSilhouette" class="guest-silhouette" aria-hidden="true"><i></i><span></span></div>
-                <div id="caseClipping" class="case-clipping" aria-hidden="true"><span>4B</span><i></i></div>
-
-                <button class="bar-hotspot hotspot-radio" data-bar-action="radio" type="button"><span>ALTES RADIO</span><small>Signal prüfen</small></button>
-                <button class="bar-hotspot hotspot-alchemy" data-bar-action="alchemy" type="button"><span>GETRÄNKELABOR</span><small>Vorbestellen &amp; mischen</small></button>
-                <button class="bar-hotspot hotspot-lost" data-bar-action="lost" type="button"><span>FUNDBÜRO</span><small>Zurückgelassene Dinge</small></button>
-                <button class="bar-hotspot hotspot-caseboard" data-bar-action="caseboard" type="button"><span>FALLTAFEL</span><small>Offene Fäden</small></button>
-                <button class="bar-hotspot hotspot-investigation" data-bar-action="investigation" type="button"><span>ERMITTLUNGSTISCH</span><small>Akten &amp; Außendienst</small></button>
-                <button class="bar-hotspot hotspot-door" data-bar-action="door" type="button"><span>NEBELGASSE</span><small>Die Nacht wartet</small></button>
-                <button class="bar-counter" data-bar-action="counter" type="button"><span>THEKE // GÄSTE BEDIENEN</span><small id="counterHint">Jemand wartet im Regen.</small></button>
-            </section>
-
-            <aside class="night-ledger" aria-label="Nachtprotokoll">
-                <div><p>NACHTPROTOKOLL</p><span id="shiftTime">21:13</span></div>
-                <dl>
-                    <dt>Deine Rolle</dt><dd>Barkeeper · Privatdetektiv</dd>
-                    <dt>Wetter</dt><dd>Regen, der zu lange zuhört</dd>
-                    <dt>Offene Akte</dt><dd id="ledgerCase">Keine. Noch nicht.</dd>
-                    <dt>Beweise</dt><dd><b id="ledgerEvidence">0</b> gesichert</dd>
-                    <dt>Gaststatus</dt><dd id="ledgerGuest">Vor der Tür</dd>
-                </dl>
-                <p id="ledgerNote">Die Stadt ist grau. Die Bar muss es nicht sein.</p>
-            </aside>
-        </div>
-
-        <section id="barConsole" class="bar-console" aria-live="polite">
-            <div class="bar-speaker"><span id="speakerRole">DIE BAR</span><strong id="speakerName">Nachtschicht</strong></div>
-            <div class="bar-console-copy">
-                <div id="barMessage"></div>
-                <div id="barActions" class="bar-actions"></div>
-            </div>
-        </section>
-
-        <section id="stationFocus" class="station-focus" hidden aria-labelledby="stationTitle">
-            <header>
-                <div><p id="stationKicker">STATION</p><h2 id="stationTitle">Arbeitsfläche</h2></div>
-                <button id="closeStation" type="button">ZURÜCK IN DEN RAUM</button>
-            </header>
-            <div id="stationBody"></div>
-        </section>
+<main class="lantern-demo-shell">
+    <section class="lantern-demo-intro" aria-labelledby="demoTitle">
+        <div><p>ENVIRONMENT PROTOTYPE // NIGHT 01</p><h1 id="demoTitle">The rain knows the address.</h1></div>
+        <p>Click the objects inside the room. The bar is safe. Most of its customers are negotiable.</p>
     </section>
 
-    <section id="caseFile" class="case-file" hidden aria-labelledby="caseTitle">
-        <header class="case-topbar">
-            <button id="returnToBar" type="button">ZURÜCK ZUR BAR</button>
-            <div><p id="caseCode">AKTE 01 // TEMPORALE ANOMALIE</p><h1 id="caseTitle">Das Wesen in der verlorenen Stunde</h1></div>
-            <div class="case-progress"><span>BEWEISE</span><strong><b id="caseEvidenceCount">0</b> / 3</strong></div>
-        </header>
+    <section id="roomStage" class="lantern-room-stage" aria-label="Interactive view of The Last Lantern">
+        <img src="./bar.png" alt="A dark, cozy pixel-art bar with a radio, rainy windows, a long counter and an investigation desk.">
+        <div class="room-vignette" aria-hidden="true"></div>
+        <div class="room-rain" aria-hidden="true"></div>
+        <div class="lamp-glow lamp-glow-left" aria-hidden="true"></div>
+        <div class="lamp-glow lamp-glow-right" aria-hidden="true"></div>
+        <div class="cup-steam" aria-hidden="true"><i></i><i></i><i></i></div>
 
-        <div class="case-layout">
-            <nav class="case-map" aria-label="Ermittlungsorte">
-                <p>STADTPLAN // REISEZIELE</p>
-                <button class="active" type="button" data-location="bar"><span>DIE LETZTE LATERNE</span><small>Ausgangspunkt</small></button>
-                <button type="button" data-location="apartment"><span>MIETSHAUS 4B</span><small>Nebelgasse</small></button>
-                <button type="button" data-location="tram"><span>HALTESTELLE WEST</span><small>Linie 8</small></button>
-                <button type="button" data-location="office"><span>AMT FÜR VERLORENE ZEIT</span><small>Untergeschoss</small></button>
-            </nav>
-
-            <section class="investigation-stage">
-                <header class="location-head"><p id="locationWeather">INNEN // WARM // 21:26</p><h2 id="locationTitle">Die Letzte Laterne</h2></header>
-                <div id="locationScene" class="location-scene scene-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div id="locationNarrative" class="location-narrative"></div>
-                <div id="locationEvidence" class="evidence-zone"></div>
-                <section id="deductionDesk" class="deduction-desk" hidden>
-                    <p>DEDUKTIONSBRETT // ALLE BEWEISE GESICHERT</p>
-                    <h2>Was geschieht mit Jonas?</h2>
-                    <div id="deductionOptions" class="deduction-options"></div>
-                    <p id="deductionFeedback" aria-live="polite"></p>
-                </section>
-                <section id="verdictDesk" class="verdict-desk" hidden>
-                    <p>ABSCHLUSSBERICHT // DEINE ENTSCHEIDUNG</p>
-                    <h2>Wer bekommt die Wahrheit?</h2>
-                    <div id="verdictOptions" class="verdict-options"></div>
-                    <div id="caseEnding" class="case-ending" hidden></div>
-                </section>
-            </section>
+        <div id="patronSilhouette" class="patron-silhouette" aria-hidden="true">
+            <i></i><span></span>
         </div>
+
+        <button class="room-hotspot room-hotspot-radio" data-room-action="radio" type="button">
+            <span>Radio</span><small>Tune the night</small>
+        </button>
+        <button class="room-hotspot room-hotspot-counter" data-room-action="counter" type="button">
+            <span>Front counter</span><small>Wait for a patron</small>
+        </button>
+        <button class="room-hotspot room-hotspot-mix" data-room-action="mix" type="button">
+            <span>Cocktail shelf</span><small>Prepare a drink</small>
+        </button>
+        <button class="room-hotspot room-hotspot-desk" data-room-action="desk" type="button">
+            <span>Case desk</span><small>Review investigations</small>
+        </button>
+
+        <aside class="room-status" aria-label="Current bar status">
+            <span id="roomTime">21:13</span>
+            <p id="roomStatus">The room is quiet. Click an object to begin.</p>
+        </aside>
     </section>
+
+    <p class="room-instruction"><span></span>Interactive areas glow when hovered or focused. Nothing here is final content yet.</p>
 </main>
 
-<aside id="languageLensPanel" class="language-lens-panel" hidden aria-live="polite">
-    <header><span>SPRACHLINSE // AKTIV</span><button id="closeLanguageLens" type="button" aria-label="Sprachlinse schließen">SCHLIESSEN</button></header>
-    <p id="lensOriginal" class="lens-original"></p>
-    <p id="lensSimple" class="lens-simple"></p>
-    <p id="lensEnglish" class="lens-english"></p>
-</aside>
+<section id="scenePanel" class="lantern-scene-panel" hidden aria-live="polite" aria-labelledby="sceneTitle">
+    <header>
+        <div><p id="sceneKicker">BAR INTERACTION</p><h2 id="sceneTitle">The counter</h2></div>
+        <button id="closeScene" type="button">Return to room</button>
+    </header>
+    <div id="sceneBody" class="lantern-scene-body"></div>
+</section>
 
-<dialog id="notebookDialog" class="bar-dialog">
-    <form method="dialog"><button aria-label="Notizbuch schließen">SCHLIESSEN</button></form>
-    <p class="dialog-kicker">LOKALES NOTIZBUCH</p>
-    <h2>Ermittlungsnotizbuch</h2>
-    <p>Wörter, Personen und Beweise bleiben in diesem Browser und begleiten dich durch spätere Schichten.</p>
-    <nav id="notebookTabs" class="notebook-tabs" aria-label="Notizbuchbereiche">
-        <button type="button" data-notebook-tab="vocabulary">WÖRTER</button>
-        <button type="button" data-notebook-tab="people">PERSONEN</button>
-        <button type="button" data-notebook-tab="evidence">BEWEISE</button>
-        <button type="button" data-notebook-tab="cases">AKTEN</button>
-        <button type="button" data-notebook-tab="notes">NOTIZEN</button>
-    </nav>
-    <div id="notebookList"></div>
-</dialog>
-
-<dialog id="settingsDialog" class="bar-dialog settings-dialog">
-    <form method="dialog"><button aria-label="Einstellungen schließen">SCHLIESSEN</button></form>
-    <p class="dialog-kicker">BARRIEREN &amp; SPIELSTAND</p>
-    <h2>Einstellungen</h2>
-    <label>Sprachhilfe
-        <select id="assistanceSetting">
-            <option value="assisted">Begleitet — erste Hilfe offen</option>
-            <option value="standard">Standard — Hilfe auf Anfrage</option>
-            <option value="unassisted">Ungestört — Hilfe bleibt verfügbar</option>
-        </select>
-    </label>
-    <label class="setting-check"><input id="motionSetting" type="checkbox"> Bewegung reduzieren</label>
-    <label class="setting-check"><input id="muteSetting" type="checkbox"> Atmosphärische Töne stummschalten</label>
-    <button id="resetSave" class="danger-button" type="button">LOKALEN SPIELSTAND ZURÜCKSETZEN</button>
-</dialog>
-
-<dialog id="shiftDialog" class="bar-dialog shift-dialog">
-    <p class="dialog-kicker">SCHICHTBERICHT</p>
-    <h2 id="shiftReportTitle">Die Nacht wird abgeschlossen.</h2>
-    <div id="shiftReportBody"></div>
-    <button id="nextShift" class="primary-dialog-action" type="button">NÄCHSTE SCHICHT BEGINNEN</button>
-    <form method="dialog"><button>NOCH NICHT</button></form>
-</dialog>
-
-<template id="translatedLineTemplate">
-    <article class="translated-line">
-        <p class="line-german"></p>
-        <p class="word-gloss" aria-live="polite"></p>
-        <div class="line-tools">
-            <button class="line-translate" type="button">SPRACHHILFE 0/4</button>
-            <button class="line-save" type="button">ALS HINWEIS SICHERN</button>
-        </div>
-        <p class="line-translation"></p>
+<template id="dialogueTemplate">
+    <article class="demo-dialogue">
+        <div class="demo-speaker"><span></span><strong></strong><small></small></div>
+        <p></p>
+        <div class="demo-dialogue-actions"></div>
     </article>
 </template>
 </body>

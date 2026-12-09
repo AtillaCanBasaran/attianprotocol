@@ -49,3 +49,7 @@ All seven priorities above are implemented in `0.7.0`. Case 01 now also separate
 The `0.8.0` follow-up widens the usable bar foundation with four customer encounter types, a pre-emptive drink laboratory, seven manual radio channels, a global language lens, and an investigation/document-preparation desk. It also introduces the intake and document stage for Case 02, “Der Aufzug der Ausreden”; its fieldwork is deliberately identified as future work instead of presented as finished.
 
 The next milestone should deepen Case 01 with authored witness conversations and typed player language, make returned lost property a stronger relationship callback, and add focused automated interaction tests. Production illustration and audio remain optional enhancements; the CSS room and muted fallback continue to be the baseline.
+
+## Environment prototype reset — 0.9.0
+
+At the user's direction, the visible German-learning systems were set aside temporarily. `bar.png` now defines the room, with accessible hotspots mapped to the radio, front counter, lower cocktail shelf, and case desk. The page uses English placeholder content, four patron scenarios, manual radio tuning, lightweight drink mixing, a silhouette conversation state, and document-to-fieldwork case flow. The authored German data and versioned state modules remain untouched but are not loaded by this prototype.

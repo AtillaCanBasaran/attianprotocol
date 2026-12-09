@@ -2,6 +2,8 @@
 
 Die spielbare App liegt unter `/memory_node/attian/anomaliezentrum/`. Die alte Adresse `/memory_node/attian/deutschprotocol/` bleibt als Weiterleitung erhalten. Es gibt keinen Build-Schritt, Account oder API-Key.
 
+> **Prototype status 0.9.0:** The live page is temporarily an English-first environmental demo built around `bar.png`. The German authoring contracts below are retained for the later content pass, but the language modules are not currently loaded in the room prototype.
+
 ## Permanente Identität
 
 Der Spieler betreibt **Die Letzte Laterne** und ist gleichzeitig Privatdetektiv für Anomalien. Die Stadt draußen ist grau, regnerisch und gefährlich; die Bar ist warm, diskret und niemals völlig normal. X-files/SCP-Ton, Noir, deutsche Alltagskultur, institutioneller Unsinn und echte Gastfreundschaft bleiben die Grundlage.
@@ -18,11 +20,12 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 
 ## Aktuelle Dateien
 
-- `memory_node/attian/anomaliezentrum/index.html`: Barraum, fokussierte Stationen, Ermittlungsansicht, Notizbuch, Einstellungen und Schichtbericht.
-- `scripts/anomaliezentrum-data.js`: geschriebene Inhalte mit stabilen IDs — Figuren, Bestellungen, Radiosignale, Fundstücke, Orte, Beweise, Hypothesen und Enden.
-- `scripts/anomaliezentrum-state.js`: versionierter lokaler Spielstand, Validierung, Migration, Autosave und Reset.
-- `scripts/anomaliezentrum.js`: Interaktions- und Rendering-Engine für Gäste, Getränke, Sprache, Stationen, Schichten und Ermittlungen.
-- `css/style.css`: Abschnitt `ANOMALIEZENTRUM 0.8.0` für die persistente Cozy-Noir-Bar, Gastbühne, Sprachlinse und Ermittlungsorte.
+- `memory_node/attian/anomaliezentrum/index.html`: vereinfachte englische Raumansicht und Interaktionspanel.
+- `memory_node/attian/anomaliezentrum/bar.png`: aktuelles Platzhalterbild und räumliche Grundlage der Hotspots.
+- `scripts/anomaliezentrum-data.js`: behaltene deutsche Inhalte mit stabilen IDs; im 0.9.0-Prototyp nicht geladen.
+- `scripts/anomaliezentrum-state.js`: behaltenes versioniertes Sprach-/Fallmodell; im 0.9.0-Prototyp nicht geladen.
+- `scripts/anomaliezentrum.js`: derzeit die kompakte englische Demo-Engine für Gäste, Drinks, Radio und Ermittlungen.
+- `css/style.css`: Abschnitt `THE LAST LANTERN 0.9.0` für das bildbasierte Raumdesign und die subtilen Animationen.
 - `docs/ANOMALIEZENTRALE_WORLD_AND_PRODUCT_BIBLE.md`: verbindliche Welt-, Sprach- und AI-Roadmap.
 
 ## Der Fall-Loop
