@@ -108,17 +108,18 @@ Supported interaction families include dialogue choices, missing words, sentence
 
 ## Current technical structure
 
-- `memory_node/attian/anomaliezentrum/index.html` — current simplified environment shell, image-mapped interaction zones, and compact scene panel.
+- `memory_node/attian/anomaliezentrum/index.html` — image-mapped room, compact investigation panel, case-board hotspot, and persistent tool rail.
 - `memory_node/attian/anomaliezentrum/bar.png` — current placeholder room artwork and spatial source of truth for interaction placement.
 - `memory_node/attian/deutschprotocol/index.html` — compatibility redirect only.
 - `scripts/anomaliezentrum-data.js` and `scripts/anomaliezentrum-state.js` — retained language/content foundation for a later reintegration; intentionally not loaded by the current design prototype.
-- `scripts/anomaliezentrum.js` — compact English demo for patron conversations, pre-made drinks, manual radio tuning, case preparation, and placeholder field scenes.
-- `css/style.css` — shared Attian styling plus the `THE LAST LANTERN 0.9.0` image-led room presentation.
-- Browser-local prototype key: `attian-lantern-environment-demo-v1`.
+- `scripts/anomaliezentrum-cases.js` — versioned, data-driven investigation catalogue. It contains recurring patrons, the complete Pumpstation vertical slice, and six future case records.
+- `scripts/anomaliezentrum.js` — shared room and investigation engine for hospitality, travel, interviews, evidence, deductions, endings, notebook entries, radio follow-ups, and persistent outcomes.
+- `css/style.css` — shared Attian styling plus the `THE LAST LANTERN 0.10.0` image-led investigation presentation.
+- Browser-local prototype key: `attian-lantern-investigations-v1`.
 
-The current `0.9.0` slice deliberately puts German-learning presentation aside while spatial design and interaction are tested. The deeper language modules remain in the repository so the accepted room design can receive them later without reconstructing the content work.
+The current `0.10.0` slice restores German as the primary in-world language while keeping English translation and contextual word help optional. `Die Toten der Pumpstation` is the first complete case on the new reusable engine: Emil brings it to the counter, five locations unlock, eight clues form a chronology, three deductions gate four moral endings, and the result persists in the radio and Nachtprotokoll. The six remaining `guide2.md` cases are visible as catalogue foundations, not misrepresented as finished scripts.
 
-The first case remains a demo, but authored content, persistent state, and rendering are now separate. New cases should enter the content layer and reuse the engine before any AI-generated material is introduced.
+Authored content, persistent state, and rendering are separate. New cases should enter the case-data layer and reuse the engine before any AI-generated material is introduced.
 
 ## AI backbone roadmap
 

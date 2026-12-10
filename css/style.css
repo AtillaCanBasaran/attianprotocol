@@ -11491,3 +11491,121 @@ body.german-protocol-page {
     .lantern-scene-panel { animation: none; }
     .patron-silhouette { transition: none; }
 }
+
+/* ================================================================
+   THE LAST LANTERN 0.10.0 — modular investigation system
+   ================================================================ */
+.room-hotspot-board { top: 17%; right: 2%; width: 20%; height: 24%; align-items: flex-end; text-align: right; }
+.lantern-utility-rail { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; max-width: 1540px; margin: 12px auto 0; }
+.lantern-utility-rail button { display: grid; gap: 3px; border: 1px solid rgba(219,166,99,.17); padding: 11px 13px; color: #a9a092; background: rgba(15,17,16,.82); text-align: left; cursor: pointer; }
+.lantern-utility-rail button:hover,
+.lantern-utility-rail button:focus-visible { outline: none; border-color: rgba(219,166,99,.55); color: #eddbc2; background: rgba(185,133,80,.11); }
+.lantern-utility-rail span { color: #cda56f; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lantern-utility-rail small { color: #6f746f; font-size: .7rem; }
+
+.case-bilingual-line { margin: 12px 0; }
+.case-line-german { margin: 0; color: #d7cdbf; font: 400 1.03rem/1.65 Georgia,serif; }
+.case-word { display: inline !important; min-width: 0; border: 0 !important; padding: 0 !important; color: #e2bd82 !important; background: transparent !important; font: inherit !important; text-decoration: underline dotted rgba(226,189,130,.42); text-underline-offset: 3px; }
+.case-word:hover,
+.case-word:focus-visible { outline: 1px solid rgba(226,189,130,.45) !important; outline-offset: 2px; color: #ffe2aa !important; }
+.case-language-tools { display: flex; gap: 7px; margin-top: 8px; }
+.case-language-tools button { padding: 5px 8px; color: #80968e; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.case-line-english { margin: 10px 0 0; border-left: 2px solid rgba(118,153,143,.55); padding: 7px 11px; color: #a6b1ac; line-height: 1.55; }
+.case-grammar-hint { margin: 9px 0 0; border-left: 2px solid rgba(185,133,80,.5); padding: 7px 11px; color: #b6a48e; font-size: .82rem; line-height: 1.5; }
+.case-word-gloss { min-height: 1.2em; margin: 7px 0 0; color: #c79861; font-size: .78rem; }
+.case-dialogue { margin-bottom: 16px; border: 1px solid rgba(219,166,99,.16); padding: 16px; background: linear-gradient(110deg,rgba(185,133,80,.045),rgba(17,21,20,.7)); }
+.case-dialogue > header { border-bottom: 1px solid rgba(219,166,99,.12); padding-bottom: 9px; }
+.case-dialogue > header span,
+.catalogue-card > span,
+.case-brief > span,
+.city-location-grid article > span,
+.field-evidence-card > span,
+.witness-header > span,
+.evidence-grid article > span,
+.aftermath-card > span,
+.lost-object-card > span,
+.night-log-entry > span { color: #829b93; font-size: .69rem; letter-spacing: .1em; text-transform: uppercase; }
+.case-dialogue h3,
+.catalogue-card h3,
+.case-brief h3,
+.city-location-grid h3,
+.field-evidence-card h3,
+.witness-header h3,
+.evidence-grid h3,
+.resolution-grid h3,
+.aftermath-card h3,
+.lost-object-card h3,
+.night-log-entry h3 { margin: 6px 0; color: #d5ad76; font: 400 1.23rem Georgia,serif; }
+.case-choice-tray { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.investigation-catalogue,
+.city-location-grid,
+.evidence-grid,
+.resolution-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.catalogue-card,
+.city-location-grid article,
+.evidence-grid article,
+.resolution-grid article { border: 1px solid rgba(219,166,99,.16); padding: 15px; background: rgba(219,166,99,.03); }
+.catalogue-card.status-catalogue { opacity: .63; }
+.catalogue-card.status-active { border-color: rgba(118,153,143,.55); box-shadow: inset 3px 0 #76998f; }
+.catalogue-card.status-completed { border-color: rgba(121,179,154,.5); }
+.catalogue-card small { display: block; color: #77766f; }
+.catalogue-card > p,
+.case-brief p,
+.city-location-grid p,
+.field-evidence-card p,
+.witness-header p,
+.evidence-grid p,
+.resolution-grid p,
+.aftermath-card p,
+.lost-object-card p,
+.night-log-entry p { color: #a5a198; line-height: 1.5; }
+.catalogue-card .locked-action { opacity: .5; cursor: default; }
+
+.case-progress-strip { display: flex; justify-content: space-between; gap: 15px; border: 1px solid rgba(118,153,143,.25); padding: 11px 13px; color: #829b93; background: rgba(118,153,143,.05); font-size: .76rem; letter-spacing: .08em; }
+.case-progress-strip strong { color: #d2aa74; }
+.case-desk-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.case-brief { border-left: 3px solid #8e6543; padding: 14px 16px; background: rgba(185,133,80,.05); }
+.city-location-grid article { position: relative; }
+.city-location-grid small { display: block; margin: 10px 0; color: #676b67; font-size: .68rem; letter-spacing: .1em; }
+.field-evidence-card,
+.interview-question,
+.witness-header,
+.deduction-question,
+.deduction-locked,
+.aftermath-card,
+.lost-object-card,
+.night-log-entry { margin: 12px 0; border: 1px solid rgba(118,153,143,.2); padding: 15px; background: rgba(118,153,143,.035); }
+.field-evidence-card button.collected,
+.interview-question button.collected { opacity: .55; }
+.evidence-clue { border-left: 2px solid #8e6543; padding-left: 10px; color: #c8a576 !important; font-size: .86rem; }
+.witness-header { background: linear-gradient(90deg,rgba(118,153,143,.08),transparent); }
+.interview-question { border-color: rgba(219,166,99,.13); }
+
+.deduction-locked strong { color: #d39b66; }
+.deduction-question h3 { color: #d9b786; font: 400 1.08rem/1.45 Georgia,serif; }
+.deduction-question button { display: block; width: 100%; margin-top: 7px; text-align: left; }
+.deduction-feedback { min-height: 1.4em; color: #bf8278; line-height: 1.45; }
+.deduction-feedback.correct { color: #8db9aa; }
+.aftermath-card { border-color: rgba(121,179,154,.48); box-shadow: inset 3px 0 #79b39a; }
+.notebook-section { margin: 0 0 14px; border: 1px solid rgba(219,166,99,.13); padding: 14px; }
+.notebook-section h3 { margin: 0 0 10px; color: #d2aa74; font: 400 1.1rem Georgia,serif; }
+.notebook-section h3 span { color: #73877f; font: 700 .7rem sans-serif; }
+.notebook-section article { border-top: 1px solid rgba(219,166,99,.1); padding: 10px 0 0; }
+.notebook-section article + article { margin-top: 10px; }
+.notebook-section strong { color: #c1a47d; }
+.notebook-section p { color: #97958d; line-height: 1.45; }
+.lost-object-card { background: repeating-linear-gradient(105deg,rgba(118,153,143,.03) 0 2px,transparent 2px 9px),rgba(16,20,19,.9); }
+
+@media (max-width: 900px) {
+    .lantern-utility-rail { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .room-hotspot-board { right: 1%; }
+}
+@media (max-width: 640px) {
+    .lantern-utility-rail { position: sticky; left: 0; width: calc(100vw - 20px); grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .room-hotspot-board { right: 0; width: 23%; }
+    .investigation-catalogue,
+    .city-location-grid,
+    .evidence-grid,
+    .resolution-grid { grid-template-columns: 1fr; }
+}

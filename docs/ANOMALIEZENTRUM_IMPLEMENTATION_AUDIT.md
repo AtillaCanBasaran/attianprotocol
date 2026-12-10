@@ -53,3 +53,9 @@ The next milestone should deepen Case 01 with authored witness conversations and
 ## Environment prototype reset — 0.9.0
 
 At the user's direction, the visible German-learning systems were set aside temporarily. `bar.png` now defines the room, with accessible hotspots mapped to the radio, front counter, lower cocktail shelf, and case desk. The page uses English placeholder content, four patron scenarios, manual radio tuning, lightweight drink mixing, a silhouette conversation state, and document-to-fieldwork case flow. The authored German data and versioned state modules remain untouched but are not loaded by this prototype.
+
+## Guide 2 investigation milestone — 0.10.0
+
+The room prototype now has a case-agnostic investigation layer instead of hardcoded placeholder field scenes. `scripts/anomaliezentrum-cases.js` supplies a seven-case catalogue, recurring patrons, stable line IDs, locations, evidence, witness questions, deductions, endings, and follow-up transmissions. The shared engine renders that data, persists it defensively, and connects it to the bar counter, drink station, case board, city map, notebook, recovered-object shelf, radio, and Nachtprotokoll.
+
+`Die Toten der Pumpstation` is the complete playable vertical slice: a counter intake from Emil Hartmann, five locations, eight linked evidence records, three witness chains, a gated three-part deduction, and four distinct verdicts whose consequences remain visible. German is again primary in authored scenes, with optional English reveal and contextual vocabulary capture. The other six Guide 2 concepts appear only as clearly labelled catalogue foundations until their dialogue and evidence chains are authored to the same standard.

@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#120c08">
 <title>The Last Lantern // Bar Prototype</title>
-<link rel="stylesheet" href="/css/style.css?v=0.9.0">
-<script src="/scripts/anomaliezentrum.js?v=4" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=0.10.0">
+<script src="/scripts/anomaliezentrum-cases.js?v=1" defer></script>
+<script src="/scripts/anomaliezentrum.js?v=5" defer></script>
 </head>
 <body class="lantern-demo-page">
 <a class="skip-link" href="#roomStage">Enter the bar</a>
@@ -19,8 +20,8 @@
 
 <main class="lantern-demo-shell">
     <section class="lantern-demo-intro" aria-labelledby="demoTitle">
-        <div><p>ENVIRONMENT PROTOTYPE // NIGHT 01</p><h1 id="demoTitle">The rain knows the address.</h1></div>
-        <p>Click the objects inside the room. The bar is safe. Most of its customers are negotiable.</p>
+        <div><p id="nightLabel">NIGHT PROTOCOL // SHIFT 01</p><h1 id="demoTitle">The rain knows the address.</h1></div>
+        <p>Serve the room, listen carefully, and turn impossible stories into cases you can actually solve.</p>
     </section>
 
     <section id="roomStage" class="lantern-room-stage" aria-label="Interactive view of The Last Lantern">
@@ -45,7 +46,10 @@
             <span>Cocktail shelf</span><small>Prepare a drink</small>
         </button>
         <button class="room-hotspot room-hotspot-desk" data-room-action="desk" type="button">
-            <span>Case desk</span><small>Review investigations</small>
+            <span>Investigation desk</span><small>Evidence and deductions</small>
+        </button>
+        <button class="room-hotspot room-hotspot-board" data-room-action="board" type="button">
+            <span>Case board</span><small>Available investigations</small>
         </button>
 
         <aside class="room-status" aria-label="Current bar status">
@@ -54,7 +58,14 @@
         </aside>
     </section>
 
-    <p class="room-instruction"><span></span>Interactive areas glow when hovered or focused. Nothing here is final content yet.</p>
+    <nav class="lantern-utility-rail" aria-label="Investigation tools">
+        <button type="button" data-room-action="notebook"><span>Notebook</span><small>Witnesses &amp; evidence</small></button>
+        <button type="button" data-room-action="map"><span>City map</span><small>Unlocked locations</small></button>
+        <button type="button" data-room-action="lost"><span>Recovered objects</span><small>Physical evidence</small></button>
+        <button type="button" data-room-action="log"><span>Night protocol</span><small>Persistent outcomes</small></button>
+    </nav>
+
+    <p class="room-instruction"><span></span>German is the in-world language. Use the discreet translation control only when you need it.</p>
 </main>
 
 <section id="scenePanel" class="lantern-scene-panel" hidden aria-live="polite" aria-labelledby="sceneTitle">
@@ -65,12 +76,5 @@
     <div id="sceneBody" class="lantern-scene-body"></div>
 </section>
 
-<template id="dialogueTemplate">
-    <article class="demo-dialogue">
-        <div class="demo-speaker"><span></span><strong></strong><small></small></div>
-        <p></p>
-        <div class="demo-dialogue-actions"></div>
-    </article>
-</template>
 </body>
 </html>

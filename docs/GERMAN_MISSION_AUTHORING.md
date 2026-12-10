@@ -2,7 +2,7 @@
 
 Die spielbare App liegt unter `/memory_node/attian/anomaliezentrum/`. Die alte Adresse `/memory_node/attian/deutschprotocol/` bleibt als Weiterleitung erhalten. Es gibt keinen Build-Schritt, Account oder API-Key.
 
-> **Prototype status 0.9.0:** The live page is temporarily an English-first environmental demo built around `bar.png`. The German authoring contracts below are retained for the later content pass, but the language modules are not currently loaded in the room prototype.
+> **Prototype status 0.10.0:** The image-led room now hosts a reusable investigation engine. German is again the primary in-world language; English translation and contextual word saving remain optional. `Die Toten der Pumpstation` is the complete reference case, while the other six `guide2.md` concepts are catalogue entries awaiting full scripts.
 
 ## Permanente Identität
 
@@ -20,12 +20,13 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 
 ## Aktuelle Dateien
 
-- `memory_node/attian/anomaliezentrum/index.html`: vereinfachte englische Raumansicht und Interaktionspanel.
+- `memory_node/attian/anomaliezentrum/index.html`: bildbasierte Raumansicht, Hotspots und kompaktes Ermittlungsfenster.
 - `memory_node/attian/anomaliezentrum/bar.png`: aktuelles Platzhalterbild und räumliche Grundlage der Hotspots.
 - `scripts/anomaliezentrum-data.js`: behaltene deutsche Inhalte mit stabilen IDs; im 0.9.0-Prototyp nicht geladen.
 - `scripts/anomaliezentrum-state.js`: behaltenes versioniertes Sprach-/Fallmodell; im 0.9.0-Prototyp nicht geladen.
-- `scripts/anomaliezentrum.js`: derzeit die kompakte englische Demo-Engine für Gäste, Drinks, Radio und Ermittlungen.
-- `css/style.css`: Abschnitt `THE LAST LANTERN 0.9.0` für das bildbasierte Raumdesign und die subtilen Animationen.
+- `scripts/anomaliezentrum-cases.js`: modulare Fall- und Figureninhalte mit stabilen IDs, Beweisen, Orten, Deduktionen und Folgen.
+- `scripts/anomaliezentrum.js`: gemeinsame Engine für Gäste, Drinks, Radio, Reisen, Interviews, Beweise, Deduktionen, Urteile und Persistenz.
+- `css/style.css`: Abschnitte `THE LAST LANTERN 0.9.0` und `0.10.0` für Raumdesign und Ermittlungsoberflächen.
 - `docs/ANOMALIEZENTRALE_WORLD_AND_PRODUCT_BIBLE.md`: verbindliche Welt-, Sprach- und AI-Roadmap.
 
 ## Der Fall-Loop
@@ -51,7 +52,7 @@ Sätze, Wörter, Beweise, Rezepte und Urteile können lokal im Notizbuch gesiche
 
 ## Nächsten Fall hinzufügen
 
-Der aktuelle Demo-Fall liegt als Inhalt in `scripts/anomaliezentrum-data.js`; die Engine kennt nur die allgemeine Interaktionslogik. Größere neue Fälle können später eigene Datenmodule erhalten. Jeder neue Fall braucht:
+Der aktuelle Referenzfall liegt in `scripts/anomaliezentrum-cases.js`; die Engine kennt nur die allgemeine Interaktionslogik. Jeder neue Fall braucht:
 
 - einen Gast mit Wunsch, Stimme und Grund, in die Bar zurückzukehren;
 - einen wörtlich funktionierenden Anomalie-Mechanismus;
