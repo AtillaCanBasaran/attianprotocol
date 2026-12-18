@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#120c08">
 <title>The Last Lantern // Bar Prototype</title>
-<link rel="stylesheet" href="/css/style.css?v=0.10.0">
-<script src="/scripts/anomaliezentrum-cases.js?v=1" defer></script>
-<script src="/scripts/anomaliezentrum.js?v=5" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=0.11.0">
+<script src="/scripts/anomaliezentrum-cases.js?v=2" defer></script>
+<script src="/scripts/anomaliezentrum.js?v=6" defer></script>
 </head>
 <body class="lantern-demo-page">
 <a class="skip-link" href="#roomStage">Enter the bar</a>
@@ -64,6 +64,8 @@
         <button type="button" data-room-action="lost"><span>Recovered objects</span><small>Physical evidence</small></button>
         <button type="button" data-room-action="log"><span>Night protocol</span><small>Persistent outcomes</small></button>
     </nav>
+
+    <aside id="barMemory" class="lantern-bar-memory" hidden aria-live="polite"></aside>
 
     <p class="room-instruction"><span></span>German is the in-world language. Use the discreet translation control only when you need it.</p>
 </main>

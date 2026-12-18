@@ -2,7 +2,7 @@
 
 Die spielbare App liegt unter `/memory_node/attian/anomaliezentrum/`. Die alte Adresse `/memory_node/attian/deutschprotocol/` bleibt als Weiterleitung erhalten. Es gibt keinen Build-Schritt, Account oder API-Key.
 
-> **Prototype status 0.10.0:** The image-led room now hosts a reusable investigation engine. German is again the primary in-world language; English translation and contextual word saving remain optional. `Die Toten der Pumpstation` is the complete reference case, while the other six `guide2.md` concepts are catalogue entries awaiting full scripts.
+> **Prototype status 0.11.0:** The image-led room now hosts a reusable investigation engine with evidence linking and short free-text case reports. German is the primary in-world language; English translation, grammar help, and contextual word saving remain optional. `Die Toten der Pumpstation` is the complete reference case, while the other six `guide2.md` concepts are catalogue entries awaiting full scripts.
 
 ## Permanente Identität
 
@@ -26,7 +26,7 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 - `scripts/anomaliezentrum-state.js`: behaltenes versioniertes Sprach-/Fallmodell; im 0.9.0-Prototyp nicht geladen.
 - `scripts/anomaliezentrum-cases.js`: modulare Fall- und Figureninhalte mit stabilen IDs, Beweisen, Orten, Deduktionen und Folgen.
 - `scripts/anomaliezentrum.js`: gemeinsame Engine für Gäste, Drinks, Radio, Reisen, Interviews, Beweise, Deduktionen, Urteile und Persistenz.
-- `css/style.css`: Abschnitte `THE LAST LANTERN 0.9.0` und `0.10.0` für Raumdesign und Ermittlungsoberflächen.
+- `css/style.css`: Abschnitte `THE LAST LANTERN 0.9.0` bis `0.11.0` für Raumdesign, Ermittlungsoberflächen, Beweisverbindungen und Fallberichte.
 - `docs/ANOMALIEZENTRALE_WORLD_AND_PRODUCT_BIBLE.md`: verbindliche Welt-, Sprach- und AI-Roadmap.
 
 ## Der Fall-Loop
@@ -35,9 +35,10 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 2. Der Spieler bietet Gastfreundschaft, hört zu und entscheidet, ob daraus eine Akte wird.
 3. Die Akte öffnet mehrere bereisbare Orte.
 4. An jedem Ort werden Aussagen, Objekte oder Widersprüche untersucht.
-5. Gesicherte Beweise ermöglichen eine Deduktion.
-6. Nach der Deduktion entscheidet der Spieler über das Urteil: offizielle Eindämmung, persönliche Lösung oder eine ungewöhnliche dritte Möglichkeit.
-7. Das Ergebnis verändert die Bar, spätere Gespräche oder zukünftige Fälle.
+5. Der Spieler verbindet Beweispaare zu belastbaren Schlussfolgerungen.
+6. Nach der Deduktion formuliert der Spieler eine kurze deutsche Falltheorie; erkennbare Bedeutung zählt mehr als perfekte Grammatik.
+7. Danach entscheidet der Spieler über das Urteil: offizielle Eindämmung, persönliche Lösung oder eine ungewöhnliche dritte Möglichkeit.
+8. Das Ergebnis verändert die Bar, Vertrauen, Radio, spätere Gespräche oder zukünftige Fälle.
 
 ## Sprachunterstützung
 
@@ -58,6 +59,8 @@ Der aktuelle Referenzfall liegt in `scripts/anomaliezentrum-cases.js`; die Engin
 - einen wörtlich funktionierenden Anomalie-Mechanismus;
 - zwei bis vier bereisbare Orte;
 - Beweise, die eine echte Deduktion ermöglichen;
+- zwei oder mehr definierte Beweisverbindungen, die jeweils eine neue Schlussfolgerung ergeben;
+- einen kurzen deutschen Berichtsmoment mit Mindestlänge, aber ohne Grammatik-Sperre;
 - mindestens zwei moralisch unterschiedliche, nachvollziehbare Urteile;
 - deutsche Zeilen mit vier authored Hilfsstufen;
 - natürlich wiederkehrende Wörter aus dem Notizbuch;

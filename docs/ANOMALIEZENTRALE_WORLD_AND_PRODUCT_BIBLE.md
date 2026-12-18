@@ -114,10 +114,10 @@ Supported interaction families include dialogue choices, missing words, sentence
 - `scripts/anomaliezentrum-data.js` and `scripts/anomaliezentrum-state.js` — retained language/content foundation for a later reintegration; intentionally not loaded by the current design prototype.
 - `scripts/anomaliezentrum-cases.js` — versioned, data-driven investigation catalogue. It contains recurring patrons, the complete Pumpstation vertical slice, and six future case records.
 - `scripts/anomaliezentrum.js` — shared room and investigation engine for hospitality, travel, interviews, evidence, deductions, endings, notebook entries, radio follow-ups, and persistent outcomes.
-- `css/style.css` — shared Attian styling plus the `THE LAST LANTERN 0.10.0` image-led investigation presentation.
+- `css/style.css` — shared Attian styling plus the `THE LAST LANTERN 0.11.0` image-led investigation presentation.
 - Browser-local prototype key: `attian-lantern-investigations-v1`.
 
-The current `0.10.0` slice restores German as the primary in-world language while keeping English translation and contextual word help optional. `Die Toten der Pumpstation` is the first complete case on the new reusable engine: Emil brings it to the counter, five locations unlock, eight clues form a chronology, three deductions gate four moral endings, and the result persists in the radio and Nachtprotokoll. The six remaining `guide2.md` cases are visible as catalogue foundations, not misrepresented as finished scripts.
+The current `0.11.0` slice restores German as the primary in-world language while keeping English translation, grammar help, and contextual word capture optional. `Die Toten der Pumpstation` is the first complete case on the reusable engine: Emil brings it to the counter, five locations unlock, eight clues form a chronology, the player must establish three evidence connections, solve three deductions, and write a short German theory before choosing among four moral endings. The result persists in the room ambience, radio, Nachtprotokoll, trust state, and Emil's return dialogue. The six remaining `guide2.md` cases remain visible as catalogue foundations, not misrepresented as finished scripts.
 
 Authored content, persistent state, and rendering are separate. New cases should enter the case-data layer and reuse the engine before any AI-generated material is introduced.
 
