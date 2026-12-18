@@ -11663,3 +11663,44 @@ body.german-protocol-page {
     .lantern-bar-memory span { grid-row: auto; }
     .connection-evidence-grid { grid-template-columns: 1fr; }
 }
+
+/* ================================================================
+   THE LAST LANTERN 0.12.0 — English-first playable investigation
+   ================================================================ */
+.case-line-primary { margin: 0; color: #ddd2c4; font: 400 1.08rem/1.68 Georgia,serif; }
+.case-line-translation { margin: 10px 0 0; border-left: 2px solid rgba(118,153,143,.62); padding: 8px 12px; color: #b7c8c0; font: 400 1rem/1.58 Georgia,serif; }
+.case-line-primary .case-word { color: inherit !important; text-decoration-color: rgba(215,178,126,.38); }
+.case-line-primary .case-word.known:hover,
+.case-line-primary .case-word.known:focus-visible,
+.case-line-primary .case-word.active { color: #ffe0aa !important; }
+.case-word-gloss:not(:empty) { border: 1px solid rgba(215,168,95,.2); padding: 8px 10px; background: rgba(215,168,95,.05); }
+
+.evidence-challenge { border: 1px solid rgba(118,153,143,.28); padding: 17px; background: radial-gradient(circle at 82% 15%,rgba(118,153,143,.09),transparent 28%),rgba(12,16,15,.9); }
+.evidence-challenge > span { color: #829b93; font-size: .875rem; letter-spacing: .1em; }
+.evidence-challenge > h3 { margin: 7px 0 13px; color: #d7b27e; font: 400 1.35rem Georgia,serif; }
+.challenge-options { display: grid; gap: 8px; margin: 14px 0 4px; }
+.challenge-options button { min-height: 48px; text-align: left; }
+.challenge-feedback { border-left: 3px solid #a45e55; padding: 10px 12px; color: #d3a29b; background: rgba(164,94,85,.07); }
+.challenge-feedback.correct { border-color: #79b39a; color: #a6cbbb; background: rgba(121,179,154,.07); }
+.challenge-feedback .case-bilingual-line { margin: 0; }
+.evidence-clue .case-bilingual-line { margin: 0; }
+.evidence-clue .case-line-primary { color: #d2ad79; font-size: .95rem; }
+
+.lantern-scene-panel button,
+.lantern-utility-rail button,
+.room-status p,
+.demo-panel-copy,
+.case-progress-strip { font-size: .875rem; }
+.lantern-scene-panel button[data-german]::after { content: attr(data-german); display: none; margin-top: 4px; color: #80968e; font-size: .75rem; font-weight: 400; line-height: 1.25; }
+.lantern-scene-panel button[data-german]:hover::after,
+.lantern-scene-panel button[data-german]:focus-visible::after { display: block; }
+.room-hotspot[data-german]::after,
+.lantern-utility-rail button[data-german]::after { content: attr(data-german); display: none; margin-top: 5px; color: #8fb0a5; font-size: .75rem; font-style: normal; line-height: 1.25; }
+.room-hotspot[data-german]:hover::after,
+.room-hotspot[data-german]:focus-visible::after,
+.lantern-utility-rail button[data-german]:hover::after,
+.lantern-utility-rail button[data-german]:focus-visible::after { display: block; }
+
+@media (max-width: 640px) {
+    .evidence-challenge { padding: 14px; }
+}

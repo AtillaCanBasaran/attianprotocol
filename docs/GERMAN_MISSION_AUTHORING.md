@@ -2,7 +2,7 @@
 
 Die spielbare App liegt unter `/memory_node/attian/anomaliezentrum/`. Die alte Adresse `/memory_node/attian/deutschprotocol/` bleibt als Weiterleitung erhalten. Es gibt keinen Build-Schritt, Account oder API-Key.
 
-> **Prototype status 0.11.0:** The image-led room now hosts a reusable investigation engine with evidence linking and short free-text case reports. German is the primary in-world language; English translation, grammar help, and contextual word saving remain optional. `Die Toten der Pumpstation` is the complete reference case, while the other six `guide2.md` concepts are catalogue entries awaiting full scripts.
+> **Prototype status 0.12.0:** The image-led room is now an English-first investigation game that can be completed without prior German knowledge. Every authored English story word has a validated German gloss; complete German sentences and English grammar explanations remain optional. `The Dead of the Pumping Station` is the complete reference case, while the other six `guide2.md` concepts are catalogue entries awaiting full scripts.
 
 ## Permanente Identität
 
@@ -22,11 +22,12 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 
 - `memory_node/attian/anomaliezentrum/index.html`: bildbasierte Raumansicht, Hotspots und kompaktes Ermittlungsfenster.
 - `memory_node/attian/anomaliezentrum/bar.png`: aktuelles Platzhalterbild und räumliche Grundlage der Hotspots.
+- `scripts/anomaliezentrum-lexicon.js`: vollständiges Englisch-Deutsch-Wortlexikon für alle aktuell authored Story-Zeilen; neue Zeilen müssen die Coverage-Prüfung bestehen.
 - `scripts/anomaliezentrum-data.js`: behaltene deutsche Inhalte mit stabilen IDs; im 0.9.0-Prototyp nicht geladen.
 - `scripts/anomaliezentrum-state.js`: behaltenes versioniertes Sprach-/Fallmodell; im 0.9.0-Prototyp nicht geladen.
 - `scripts/anomaliezentrum-cases.js`: modulare Fall- und Figureninhalte mit stabilen IDs, Beweisen, Orten, Deduktionen und Folgen.
 - `scripts/anomaliezentrum.js`: gemeinsame Engine für Gäste, Drinks, Radio, Reisen, Interviews, Beweise, Deduktionen, Urteile und Persistenz.
-- `css/style.css`: Abschnitte `THE LAST LANTERN 0.9.0` bis `0.11.0` für Raumdesign, Ermittlungsoberflächen, Beweisverbindungen und Fallberichte.
+- `css/style.css`: Abschnitte `THE LAST LANTERN 0.9.0` bis `0.12.0` für Raumdesign, Ermittlungsoberflächen, Beweis-Challenges, Verbindungen und Fallberichte.
 - `docs/ANOMALIEZENTRALE_WORLD_AND_PRODUCT_BIBLE.md`: verbindliche Welt-, Sprach- und AI-Roadmap.
 
 ## Der Fall-Loop
@@ -34,22 +35,17 @@ Dann `http://127.0.0.1:8003/memory_node/attian/anomaliezentrum/` öffnen.
 1. Ein Gast kommt an die Theke oder ein Barobjekt löst ein Ereignis aus.
 2. Der Spieler bietet Gastfreundschaft, hört zu und entscheidet, ob daraus eine Akte wird.
 3. Die Akte öffnet mehrere bereisbare Orte.
-4. An jedem Ort werden Aussagen, Objekte oder Widersprüche untersucht.
+4. An jedem Ort werden Aussagen, Objekte oder Widersprüche in eigenen englischsprachigen Beweis-Challenges untersucht.
 5. Der Spieler verbindet Beweispaare zu belastbaren Schlussfolgerungen.
-6. Nach der Deduktion formuliert der Spieler eine kurze deutsche Falltheorie; erkennbare Bedeutung zählt mehr als perfekte Grammatik.
+6. Nach der Deduktion formuliert der Spieler eine kurze Falltheorie auf Englisch oder freiwillig auf Deutsch.
 7. Danach entscheidet der Spieler über das Urteil: offizielle Eindämmung, persönliche Lösung oder eine ungewöhnliche dritte Möglichkeit.
 8. Das Ergebnis verändert die Bar, Vertrauen, Radio, spätere Gespräche oder zukünftige Fälle.
 
 ## Sprachunterstützung
 
-Wichtige deutsche Wörter bleiben anklickbar. Jede geschriebene Zeile besitzt vier Hilfsstufen:
+Englisch ist immer die zuerst sichtbare Sprache. Jedes englische Wort in einer authored Story-Zeile ist anklickbar und zeigt seine deutsche Bedeutung. Jede Zeile besitzt außerdem eine vollständige natürliche deutsche Satzübersetzung und eine optionale englische Erklärung der relevanten deutschen Grammatik. Auswahlantworten zeigen ihren authored deutschen Satz bei Hover oder Tastaturfokus.
 
-1. einfaches Deutsch;
-2. sehr einfaches Deutsch;
-3. eine Mischung aus Deutsch und Englisch;
-4. natürliche vollständige englische Übersetzung.
-
-Sätze, Wörter, Beweise, Rezepte und Urteile können lokal im Notizbuch gesichert werden. Sprachhilfe ist Teil der Ermittlungswerkzeuge und kein Bewertungssystem.
+Neue Zeilen dürfen nicht veröffentlicht werden, solange ein englisches Wort im Coverage-Test keinen Eintrag in `scripts/anomaliezentrum-lexicon.js` besitzt. Deutsch bleibt ein freiwilliges Lernwerkzeug und darf niemals Navigation, Beweisaufnahme, Deduktion oder Fallabschluss sperren.
 
 ## Nächsten Fall hinzufügen
 
@@ -60,9 +56,9 @@ Der aktuelle Referenzfall liegt in `scripts/anomaliezentrum-cases.js`; die Engin
 - zwei bis vier bereisbare Orte;
 - Beweise, die eine echte Deduktion ermöglichen;
 - zwei oder mehr definierte Beweisverbindungen, die jeweils eine neue Schlussfolgerung ergeben;
-- einen kurzen deutschen Berichtsmoment mit Mindestlänge, aber ohne Grammatik-Sperre;
+- einen kurzen englischen oder freiwillig deutschen Berichtsmoment mit Mindestlänge, aber ohne Sprach-Sperre;
 - mindestens zwei moralisch unterschiedliche, nachvollziehbare Urteile;
-- deutsche Zeilen mit vier authored Hilfsstufen;
+- natürliche englische und deutsche Zeilen sowie vollständige Wortglossar-Coverage;
 - natürlich wiederkehrende Wörter aus dem Notizbuch;
 - Folgen, die später in der Bar sichtbar werden.
 

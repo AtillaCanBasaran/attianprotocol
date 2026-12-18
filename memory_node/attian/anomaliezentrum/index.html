@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#120c08">
 <title>The Last Lantern // Bar Prototype</title>
-<link rel="stylesheet" href="/css/style.css?v=0.11.0">
-<script src="/scripts/anomaliezentrum-cases.js?v=2" defer></script>
-<script src="/scripts/anomaliezentrum.js?v=6" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=0.12.0">
+<script src="/scripts/anomaliezentrum-lexicon.js?v=1" defer></script>
+<script src="/scripts/anomaliezentrum-cases.js?v=3" defer></script>
+<script src="/scripts/anomaliezentrum.js?v=7" defer></script>
 </head>
 <body class="lantern-demo-page">
 <a class="skip-link" href="#roomStage">Enter the bar</a>
@@ -36,19 +37,19 @@
             <i></i><span></span>
         </div>
 
-        <button class="room-hotspot room-hotspot-radio" data-room-action="radio" type="button">
+        <button class="room-hotspot room-hotspot-radio" data-room-action="radio" data-german="Radio · Die Nacht einstellen" type="button">
             <span>Radio</span><small>Tune the night</small>
         </button>
-        <button class="room-hotspot room-hotspot-counter" data-room-action="counter" type="button">
+        <button class="room-hotspot room-hotspot-counter" data-room-action="counter" data-german="Vordere Theke · Auf einen Gast warten" type="button">
             <span>Front counter</span><small>Wait for a patron</small>
         </button>
-        <button class="room-hotspot room-hotspot-mix" data-room-action="mix" type="button">
+        <button class="room-hotspot room-hotspot-mix" data-room-action="mix" data-german="Cocktailregal · Ein Getränk zubereiten" type="button">
             <span>Cocktail shelf</span><small>Prepare a drink</small>
         </button>
-        <button class="room-hotspot room-hotspot-desk" data-room-action="desk" type="button">
+        <button class="room-hotspot room-hotspot-desk" data-room-action="desk" data-german="Ermittlungstisch · Beweise und Deduktionen" type="button">
             <span>Investigation desk</span><small>Evidence and deductions</small>
         </button>
-        <button class="room-hotspot room-hotspot-board" data-room-action="board" type="button">
+        <button class="room-hotspot room-hotspot-board" data-room-action="board" data-german="Falltafel · Verfügbare Ermittlungen" type="button">
             <span>Case board</span><small>Available investigations</small>
         </button>
 
@@ -59,15 +60,15 @@
     </section>
 
     <nav class="lantern-utility-rail" aria-label="Investigation tools">
-        <button type="button" data-room-action="notebook"><span>Notebook</span><small>Witnesses &amp; evidence</small></button>
-        <button type="button" data-room-action="map"><span>City map</span><small>Unlocked locations</small></button>
-        <button type="button" data-room-action="lost"><span>Recovered objects</span><small>Physical evidence</small></button>
-        <button type="button" data-room-action="log"><span>Night protocol</span><small>Persistent outcomes</small></button>
+        <button type="button" data-room-action="notebook" data-german="Notizbuch · Zeugen und Beweise"><span>Notebook</span><small>Witnesses &amp; evidence</small></button>
+        <button type="button" data-room-action="map" data-german="Stadtplan · Freigeschaltete Orte"><span>City map</span><small>Unlocked locations</small></button>
+        <button type="button" data-room-action="lost" data-german="Sichergestellte Gegenstände · Physische Beweise"><span>Recovered objects</span><small>Physical evidence</small></button>
+        <button type="button" data-room-action="log" data-german="Nachtprotokoll · Dauerhafte Ergebnisse"><span>Night protocol</span><small>Persistent outcomes</small></button>
     </nav>
 
     <aside id="barMemory" class="lantern-bar-memory" hidden aria-live="polite"></aside>
 
-    <p class="room-instruction"><span></span>German is the in-world language. Use the discreet translation control only when you need it.</p>
+    <p class="room-instruction"><span></span>English is the default. Click any story word for its German meaning, or reveal the complete German sentence.</p>
 </main>
 
 <section id="scenePanel" class="lantern-scene-panel" hidden aria-live="polite" aria-labelledby="sceneTitle">

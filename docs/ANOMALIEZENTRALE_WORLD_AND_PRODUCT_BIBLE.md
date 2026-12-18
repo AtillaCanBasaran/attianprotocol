@@ -80,18 +80,16 @@ New characters need a desire, a speaking rhythm, a reason to return, and at leas
 
 Every serious metaphor must still work as a literal story. Do not explain the symbolism while the player is living it.
 
-## Language-support ladder
+## Language-support contract
 
-Every authored sentence, question, and selectable answer should expose the same four-stage support control.
+The playable investigation must be understandable without prior German knowledge.
 
-1. **Simple German:** explains the context and highlights the important German words.
-2. **Very simple German:** reduces the sentence to its core ideas, still in German.
-3. **German + English:** mixes both languages so the player can infer meaning without leaving the scene.
-4. **Full English:** gives the accurate natural translation.
+1. **English first:** narration, evidence, questions, answers and decisions appear in natural English by default.
+2. **Word discovery:** every English word inside authored story lines is clickable and reveals its corresponding German meaning.
+3. **Sentence discovery:** every authored line can reveal its complete natural German sentence.
+4. **Grammar context:** optional English explanations describe the relevant German word order or construction.
 
-Another click collapses the support. The system should remember how much help the player normally needs, but should never shame them for using it.
-
-Individual German words remain clickable. A word or complete phrase can be saved to the local **Hinweisarchiv**. Saved clues should later reappear through callbacks, recall tasks, personalized dialogue, and spaced use—not as isolated flashcards.
+Selectable answers expose their authored German sentence on hover or keyboard focus. Interface buttons expose deterministic German glosses. Words can be saved to the local notebook as an English-to-German archive. German remains useful and rewarding, but it never blocks navigation, evidence collection, deduction or endings.
 
 ## Interaction principles
 
@@ -112,12 +110,13 @@ Supported interaction families include dialogue choices, missing words, sentence
 - `memory_node/attian/anomaliezentrum/bar.png` — current placeholder room artwork and spatial source of truth for interaction placement.
 - `memory_node/attian/deutschprotocol/index.html` — compatibility redirect only.
 - `scripts/anomaliezentrum-data.js` and `scripts/anomaliezentrum-state.js` — retained language/content foundation for a later reintegration; intentionally not loaded by the current design prototype.
+- `scripts/anomaliezentrum-lexicon.js` — validated English-to-German word dictionary for every token currently used in authored story lines.
 - `scripts/anomaliezentrum-cases.js` — versioned, data-driven investigation catalogue. It contains recurring patrons, the complete Pumpstation vertical slice, and six future case records.
 - `scripts/anomaliezentrum.js` — shared room and investigation engine for hospitality, travel, interviews, evidence, deductions, endings, notebook entries, radio follow-ups, and persistent outcomes.
-- `css/style.css` — shared Attian styling plus the `THE LAST LANTERN 0.11.0` image-led investigation presentation.
-- Browser-local prototype key: `attian-lantern-investigations-v1`.
+- `css/style.css` — shared Attian styling plus the `THE LAST LANTERN 0.12.0` image-led investigation presentation.
+- Browser-local prototype key: `attian-lantern-investigations-v2`.
 
-The current `0.11.0` slice restores German as the primary in-world language while keeping English translation, grammar help, and contextual word capture optional. `Die Toten der Pumpstation` is the first complete case on the reusable engine: Emil brings it to the counter, five locations unlock, eight clues form a chronology, the player must establish three evidence connections, solve three deductions, and write a short German theory before choosing among four moral endings. The result persists in the room ambience, radio, Nachtprotokoll, trust state, and Emil's return dialogue. The six remaining `guide2.md` cases remain visible as catalogue foundations, not misrepresented as finished scripts.
+The current `0.12.0` slice is English-first and playable without German knowledge. `The Dead of the Pumping Station` includes four evidence-specific inspection challenges, three witness chains, three evidence connections, three deductions and a free-text theory that accepts either English or German before four moral endings. Every authored story word has a validated German gloss and every line has a complete German reveal. The result persists in room ambience, radio, Night Protocol, trust state and Emil's return dialogue. The six remaining `guide2.md` cases remain catalogue foundations, not misrepresented as finished scripts.
 
 Authored content, persistent state, and rendering are separate. New cases should enter the case-data layer and reuse the engine before any AI-generated material is introduced.
 

@@ -228,13 +228,13 @@ Each case should support:
 - Hypotheses, contradictions and deductions.
 - Multiple endings and persistent consequence flags.
 - Follow-up encounters, radio broadcasts and cross-case references.
-- German dialogue, English translation and contextual vocabulary support.
+- English-first dialogue, complete German sentence reveals and contextual English-to-German word support.
 
 Case progression should be saved. Author-only resolutions must remain hidden from the player until discovered.
 
 ## 7. German learning integration
 
-German should be the primary in-world language, initially targeting A2–B1 comprehension.
+English should be the primary visible language so the investigation remains fully playable without prior German knowledge. German is the optional discovery layer, initially introducing A2–B1 vocabulary and sentence structures through context.
 
 Integrate learning naturally:
 
@@ -245,7 +245,9 @@ Integrate learning naturally:
 - Formulating hypotheses.
 - Negotiating and expressing moral positions.
 
-Provide optional English translations, vocabulary explanations and grammatical assistance without breaking immersion.
+Every authored English story word should be clickable and reveal its corresponding German meaning. Every authored sentence, question and answer should offer its complete natural German version plus optional English-language grammatical assistance without breaking immersion.
+
+German must not gate navigation, evidence collection, deduction, reports or endings. Free-text interactions accept English; German use is optional and rewarded through discovery, notebook saving and later callbacks.
 
 LILI can provide precise, occasionally sarcastic corrections. MUSE can offer more encouraging assistance.
 
